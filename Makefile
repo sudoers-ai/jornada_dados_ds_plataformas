@@ -170,6 +170,7 @@ testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito
 
 testar-com-solucao: subir ## (prova privada) a trilha passa e as solucoes dos chamados aprovam (SOLUCOES=<pasta>)
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python tests/testar_trilha.py
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
