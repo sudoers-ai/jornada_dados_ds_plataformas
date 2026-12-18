@@ -35,15 +35,15 @@ são de documentação e qualidade: trabalham sobre arquivos em `chamados/`, sem
 | 🟢 j1 | "O que quer dizer esta coluna?" | falta a descrição e a classificação de uma coluna | ✅ pronto |
 | 🟢 j2 | "Esta lista pode ir para o parceiro?" | é preciso separar o que é público do que é pessoal | ✅ pronto |
 | 🟢 j3 | "Um defeito passou pela validação" | falta a regra do valor positivo | ✅ pronto |
-| 🟡 p1 | "A base tem cliente em dobro" | — | ⏳ etapa B |
-| 🟡 p2 | — | — | ⏳ etapa B |
-| 🟡 p3 | — | — | ⏳ etapa B |
-| 🔴 s1 | "A IA marcou um dado sensível como público" | — | ⏳ etapa B |
-| 🔴 s2 | — | — | ⏳ etapa B |
-| 🔴 s3 | — | — | ⏳ etapa B |
+| 🟡 p1 | "A base tem cliente em dobro" | a dimensão de clientes não foi deduplicada | ✅ pronto |
+| 🟡 p2 | "O total gasto não bate com os pedidos" | a junção com os itens repetiu o valor do pedido | ✅ pronto |
+| 🟡 p3 | "O dicionário não bate com a base" | o dicionário saiu de sincronia com a tabela | ✅ pronto |
+| 🔴 s1 | "A IA marcou um dado sensível como público" | não publicar a classificação da IA sem revisão humana | ✅ pronto |
+| 🔴 s2 | "Até que valor um pedido é de verdade?" | escolher o limite de outlier (barrar o erro, não o cliente) | ✅ pronto |
+| 🔴 s3 | "Guardar a base pronta ou calcular a cada consulta?" | materializar a gold compensa com muitas leituras | ✅ pronto |
 
-O Pleno e o Sênior entram na etapa B, por outro executor. O lugar deles já está
-reservado aqui e na ordem `j1 j2 j3 p1 p2 p3 s1 s2 s3` do motor.
+Os nove chamados seguem a ordem `j1 j2 j3 p1 p2 p3 s1 s2 s3` do motor. O Júnior
+documenta e verifica; o Pleno diagnostica; o Sênior decide, com o trade-off em número.
 
 ## Testar
 

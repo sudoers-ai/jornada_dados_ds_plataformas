@@ -47,8 +47,8 @@ Marque cada item só depois de ver a evidência. `make status` mostra onde você
 
 ### 7) Chamados do dia a dia
 
-* [ ] `make cenarios` lista os chamados do Júnior
-* [ ] `make conferir c=j1`, `c=j2` e `c=j3`: resolvidos
+* [ ] `make cenarios` lista os nove chamados (Júnior, Pleno e Sênior)
+* [ ] `make conferir c=j1` a `c=j3` (Júnior), `c=p1` a `c=p3` (Pleno) e `c=s1` a `c=s3` (Sênior): resolvidos
 
 ### Ao fim de cada aula
 
