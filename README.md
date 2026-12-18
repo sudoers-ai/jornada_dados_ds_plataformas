@@ -1,0 +1,93 @@
+# 🛰️ Liga Sudoers — Plataformas de Dados para Ciência de Dados
+
+> Disciplina do MBA de Data Science. Ambiente 100% Docker, autocontido: você não
+> instala nada na máquina além do Docker. O processamento é em **Apache Spark**
+> (modo local, dentro do container), e tudo o que você constrói fica num **lago**
+> de arquivos Parquet, do bronze ao catálogo.
+
+## A história
+
+O cientista da Liga espera uma semana por uma tabela, porque ninguém sabe o que cada
+coluna quer dizer. Nesta disciplina você monta a plataforma que acaba com essa espera:
+leva o dado cru até uma base de análise em Spark, barra os defeitos com regras de
+qualidade e documenta cada coluna — com a ajuda da IA e a revisão de uma pessoa.
+
+## O que você vai precisar
+
+* **Docker** e **Docker Compose v2** (o comando é `docker compose`, com espaço).
+* **make** (no Linux e no Mac já vem; no Windows, vem pelo WSL — veja abaixo).
+* **No Windows:** siga antes o guia [Preparando o Windows (WSL2)](docs/windows.md).
+* Memória: o Spark cabe em **8 GB**. Feche programas pesados.
+
+## Comece aqui
+
+```bash
+make verificar     # confere Docker, a porta e a memória ANTES de subir
+make subir         # sobe o JupyterLab com Spark e gera os dados (semente fixa)
+make status        # onde eu parei?
+```
+
+Abra o JupyterLab em **http://localhost:9388**. Se a porta estiver ocupada, abra o
+`.env` e troque `PORTA_JUPYTER`.
+
+## A trilha (o passo a passo)
+
+São **6 etapas**, todas contam para a nota do passo a passo. Cada uma tem um roteiro e um
+notebook; ao fim de cada uma, `make conferir e=N`.
+
+| Etapa | O que você constrói | A prova |
+|---|---|---|
+| 1. [As camadas](trilha/01_as_camadas/README.md) | bronze e silver (6 tabelas) | contagens exatas, conteúdo igual à referência |
+| 2. [O primeiro job em Spark](trilha/02_primeiro_job_spark/README.md) | `gold_vendas_categoria` | resultado igual pela API e por SQL |
+| 3. [Preparar em escala](trilha/03_preparar_em_escala/README.md) | `gold_base_cliente` | uma linha por cliente, sem duplicata |
+| 4. [Regras e dicionário](trilha/04_regras_e_dicionario/README.md) | lote aprovado e reprovado | os 12 defeitos plantados são barrados |
+| 5. [A IA descreve e classifica](trilha/05_ia_descreve_classifica/README.md) | `catalogo/dicionario.json` | toda coluna tem descrição e classificação |
+| 6. [A pessoa revisa](trilha/06_a_pessoa_revisa/README.md) | `catalogo/revisao.json` | o que a IA errou é corrigido, e o registro diz por quem |
+
+O seu placar: `make progresso`. Travou numa etapa? `make gabarito e=N` aplica a
+resposta pronta.
+
+## Os chamados do dia a dia
+
+Terminou a trilha? Os chamados são problemas de verdade, sem a causa dada:
+
+```bash
+make cenarios          # a lista dos chamados
+make cenario c=j1      # abre o primeiro
+make conferir c=j1     # resolveu?
+make dica c=j1         # travou? uma dica
+```
+
+## Os comandos
+
+| Comando | O que faz |
+|---|---|
+| `make verificar` | confere o ambiente antes de subir |
+| `make subir` | sobe o JupyterLab e gera os dados |
+| `make status` | onde eu parei? |
+| `make conferir e=N` | confere a etapa N (1 a 6) |
+| `make gabarito e=N` | aplica a resposta pronta da etapa N |
+| `make refazer e=N` | apaga as tabelas da etapa N para refazer |
+| `make progresso` | o seu placar na trilha |
+| `make cenario / dica / conferir c= / cenarios` | os chamados do dia a dia |
+| `make derruba` | para o container (mantém o seu trabalho) |
+| `make limpar` | remove o container e a imagem deste projeto |
+
+A lista completa está em [docs/comandos.md](docs/comandos.md). Dúvidas no
+[FAQ](docs/faq.md); os termos no [glossário](docs/glossario.md).
+
+## Como está organizado
+
+```
+trilha/        os roteiros das 6 etapas
+notebooks/     os notebooks que você roda
+liga/          as ferramentas (spark, conferir, gabarito, progresso)
+gabarito/      a resposta pronta de cada etapa, em Spark
+cenarios/      os chamados do dia a dia
+dados/         origem (os CSV crus) e o seu lago em Parquet  (fora do git)
+catalogo/      o dicionário e a revisão                      (fora do git)
+docs/          Windows, comandos, FAQ, glossário e a IA
+```
+
+As moedas, os prazos e a nota ficam na Jornada (o app). Este repositório só sabe da trilha
+e dos chamados.
