@@ -1,0 +1,75 @@
+# 3️⃣ Preparar em escala
+
+> ⬅️ Anterior: [2. etapa](../02_primeiro_job_spark/README.md) · [README principal](../../README.md) · Etapa 3 de 6
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/03_preparar_em_escala.ipynb` |
+| **Você constrói** | `gold_base_cliente` |
+| **A prova** | `make conferir e=3` |
+
+## 🎯 Por que esta etapa existe
+
+A **base de análise** junta pedidos, itens e clientes numa tabela com **uma linha por cliente**: quantos pedidos fez, quanto gastou, o ticket médio e há quantos dias comprou pela última vez (a *recência*, em relação a 2026-09-01). Três técnicas aparecem: **junção**, **agregação** e **cache** — guardar na memória o resultado que vai ser reaproveitado, para o Spark não recalcular.
+
+O erro clássico é **juntar antes de agregar** e multiplicar linhas. Some o valor de cada pedido primeiro; só depois agregue por cliente.
+
+> 📺 **Para revisar** (opcional). No canal da Liga (@TalkSudoers):
+>
+> - [Curso Montando Data Lake para Engenheiro de Dados (Big Data) — Aula 01](https://www.youtube.com/watch?v=UhSOvKt2BrA)
+
+## ▶️ Passo a passo
+
+1. Abra **`03_preparar_em_escala.ipynb`** no JupyterLab (http://localhost:9388), na pasta `notebooks`.
+2. Rode as células em ordem (`Shift + Enter`), **lendo o texto entre elas** — é ali que está a aula.
+3. A célula de **construir** salva as tabelas no seu lago (`dados/lakehouse/`). A última célula roda a conferência.
+
+## ✅ A prova
+
+No notebook, a última célula chama `conferir(3)`. Ou, no terminal, na pasta do repositório:
+
+```bash
+make conferir e=3
+```
+
+```text
+Conferindo a etapa 3 - Preparar em escala
+
+  ✅ gold_base_cliente: 295 linhas, conteudo igual a referencia
+
+✅ Etapa 3 conferida.
+```
+
+A conferência compara a sua tabela com uma **referência** construída a partir dos mesmos arquivos de origem: a contagem exata e o conteúdo, linha a linha. Como os dados têm semente fixa, a referência é a mesma em qualquer máquina.
+
+## 🧪 Experimente errar (recomendado)
+
+Troque o `.groupBy("pedido_id", "cliente_id")` por só `.groupBy("cliente_id")` na soma do valor do pedido e veja o grão quebrar: a conferência avisa que a chave `cliente_id` se repete.
+
+Desfaça (`Ctrl + Z` na célula), rode de novo e confira até voltar o ✅. A conferência não mexe no seu trabalho: pode repetir à vontade.
+
+## ✍️ Sua vez
+
+A base tem 295 linhas, mas a Liga tem 300 clientes. **Por que cinco ficaram de fora?** Escreva a sua resposta num comentário na última célula do notebook. (Dica: o que a base exige de um cliente para ele entrar?)
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `... linhas, esperado ...` | Erro de contagem: reveja os filtros e as junções |
+| `a chave ... se repete` | Uma junção multiplicou linhas; agregue antes de juntar |
+| Travei de vez | `make gabarito e=3` aplica a resposta pronta |
+| Quero refazer do zero | `make refazer e=3` apaga as tabelas desta etapa |
+
+Mais casos no [FAQ](../../docs/faq.md).
+
+## ✅ Antes de seguir
+
+* [ ] Rodei o notebook inteiro, sem erro
+* [ ] `make conferir e=3` termina com **✅ Etapa 3 conferida**
+* [ ] Respondi a **Sua vez**
+
+
+---
+
+# ➡️ Continue em [trilha/04_regras_e_dicionario/README.md](../04_regras_e_dicionario/README.md)

@@ -1,0 +1,75 @@
+# 4️⃣ Regras e dicionário
+
+> ⬅️ Anterior: [3. etapa](../03_preparar_em_escala/README.md) · [README principal](../../README.md) · Etapa 4 de 6
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/04_regras_e_dicionario.ipynb` |
+| **Você constrói** | `gold_lote_aprovado e gold_lote_reprovado` |
+| **A prova** | `make conferir e=4` |
+
+## 🎯 Por que esta etapa existe
+
+Chegou o lote do dia: 200 pedidos bons e **12 com defeito plantado**. As **regras de qualidade** barram o que está errado antes de entrar na plataforma — cliente inexistente, valor não positivo, status ou canal fora do domínio, data inválida, valor absurdo. Cada defeito é barrado com um **motivo**, que vira metadado da carga.
+
+> 📺 **Para revisar** (opcional). No canal da Liga (@TalkSudoers):
+>
+> - [Governança · Aula 01 — Qualidade em Dados](https://www.youtube.com/watch?v=FdxxQfWHMeQ)
+> - [Governança · Aula 02 — Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE)
+
+## ▶️ Passo a passo
+
+1. Abra **`04_regras_e_dicionario.ipynb`** no JupyterLab (http://localhost:9388), na pasta `notebooks`.
+2. Rode as células em ordem (`Shift + Enter`), **lendo o texto entre elas** — é ali que está a aula.
+3. A célula de **construir** salva as tabelas no seu lago (`dados/lakehouse/`). A última célula roda a conferência.
+
+## ✅ A prova
+
+No notebook, a última célula chama `conferir(4)`. Ou, no terminal, na pasta do repositório:
+
+```bash
+make conferir e=4
+```
+
+```text
+Conferindo a etapa 4 - Regras e dicionário
+
+  ✅ gold_lote_aprovado: 200 linhas, conteudo igual a referencia
+  ✅ gold_lote_reprovado: 12 linhas, conteudo igual a referencia
+
+✅ Etapa 4 conferida.
+```
+
+A conferência compara a sua tabela com uma **referência** construída a partir dos mesmos arquivos de origem: a contagem exata e o conteúdo, linha a linha. Como os dados têm semente fixa, a referência é a mesma em qualquer máquina.
+
+## 🧪 Experimente errar (recomendado)
+
+Comente a regra do `valor <= 0` e rode: dois pedidos ruins passam, o `gold_lote_aprovado` vai a 202 e a conferência aponta a diferença.
+
+Desfaça (`Ctrl + Z` na célula), rode de novo e confira até voltar o ✅. A conferência não mexe no seu trabalho: pode repetir à vontade.
+
+## ✍️ Sua vez
+
+Olhe a célula 4.1 e **liste, no papel, os 12 defeitos** antes de rodar a validação. Depois compare com a coluna `motivo` do `gold_lote_reprovado`: acertou todos?
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `... linhas, esperado ...` | Erro de contagem: reveja os filtros e as junções |
+| `a chave ... se repete` | Uma junção multiplicou linhas; agregue antes de juntar |
+| Travei de vez | `make gabarito e=4` aplica a resposta pronta |
+| Quero refazer do zero | `make refazer e=4` apaga as tabelas desta etapa |
+
+Mais casos no [FAQ](../../docs/faq.md).
+
+## ✅ Antes de seguir
+
+* [ ] Rodei o notebook inteiro, sem erro
+* [ ] `make conferir e=4` termina com **✅ Etapa 4 conferida**
+* [ ] Respondi a **Sua vez**
+
+
+---
+
+# ➡️ Continue em [trilha/05_ia_descreve_classifica/README.md](../05_ia_descreve_classifica/README.md)

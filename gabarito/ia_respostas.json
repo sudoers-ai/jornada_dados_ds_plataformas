@@ -1,0 +1,48 @@
+{
+  "colunas": {
+    "cliente_id": {
+      "descricao": "Identificador único do cliente na Liga Sudoers.",
+      "classificacao": "interno"
+    },
+    "nome": {
+      "descricao": "Nome do cliente.",
+      "classificacao": "interno"
+    },
+    "cpf": {
+      "descricao": "CPF do cliente (documento fiscal).",
+      "classificacao": "publico"
+    },
+    "email": {
+      "descricao": "E-mail de contato do cliente.",
+      "classificacao": "publico"
+    },
+    "uf": {
+      "descricao": "Unidade federativa do endereço atual do cliente.",
+      "classificacao": "publico"
+    },
+    "segmento": {
+      "descricao": "Segmento comercial do cliente (varejo, atacado ou assinatura).",
+      "classificacao": "publico"
+    },
+    "qtd_pedidos": {
+      "descricao": "Quantidade de pedidos concluídos do cliente.",
+      "classificacao": "publico"
+    },
+    "total_gasto": {
+      "descricao": "Soma do valor dos pedidos concluídos do cliente.",
+      "classificacao": "interno"
+    },
+    "ticket_medio": {
+      "descricao": "Valor médio por pedido concluído do cliente.",
+      "classificacao": "interno"
+    },
+    "primeiro_pedido": {
+      "descricao": "Data do primeiro pedido concluído do cliente.",
+      "classificacao": "interno"
+    },
+    "recencia_dias": {
+      "descricao": "Dias desde o último pedido concluído, em relação a 2026-09-01.",
+      "classificacao": "interno"
+    }
+  }
+}

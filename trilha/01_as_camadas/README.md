@@ -1,0 +1,85 @@
+# 1️⃣ As camadas: do dado bruto à análise
+
+> ⬅️ [README principal](../../README.md) · Etapa 1 de 6
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/01_as_camadas.ipynb` |
+| **Você constrói** | `bronze_* e silver_* (6 tabelas)` |
+| **A prova** | `make conferir e=1` |
+
+## 🎯 Por que esta etapa existe
+
+Toda plataforma de dados organiza o dado em **camadas**. O **bronze** guarda o arquivo como ele chegou (nada de conserto, para nunca perder o original). O **silver** arruma: tipa as colunas, fica com **uma versão por cliente** e tira os pedidos que ainda estão em rascunho. O **gold** (etapas 2 e 3) responde perguntas.
+
+O dado cru traz duas armadilhas que voltam na trilha inteira:
+
+1. **O cliente aparece duas vezes.** A Liga guarda o histórico de endereço: quem se mudou tem uma linha antiga e uma nova. São 340 linhas para 300 clientes.
+2. **Nem todo pedido fechou.** Há pedidos em rascunho, que não entram na análise.
+
+> 📺 **Para revisar** (opcional). No canal da Liga (@TalkSudoers):
+>
+> - [Jornada ED · Aula 17 — Data Lake vs DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ)
+> - [Jornada ED · Aula 08 — Zonas e Camada Medalhão](https://www.youtube.com/watch?v=U2IR65IFoRo)
+> - [Jornada ED · Aula 12 — Formatos de Arquivo (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA)
+
+## ▶️ Passo a passo
+
+1. Abra **`01_as_camadas.ipynb`** no JupyterLab (http://localhost:9388), na pasta `notebooks`.
+2. Rode as células em ordem (`Shift + Enter`), **lendo o texto entre elas** — é ali que está a aula.
+3. A célula de **construir** salva as tabelas no seu lago (`dados/lakehouse/`). A última célula roda a conferência.
+
+## ✅ A prova
+
+No notebook, a última célula chama `conferir(1)`. Ou, no terminal, na pasta do repositório:
+
+```bash
+make conferir e=1
+```
+
+```text
+Conferindo a etapa 1 - As camadas: do dado bruto à análise
+
+  ✅ bronze_clientes: 340 linhas, conteudo igual a referencia
+  ✅ bronze_pedidos: 2.000 linhas, conteudo igual a referencia
+  ✅ bronze_itens: 4.908 linhas, conteudo igual a referencia
+  ✅ silver_clientes: 300 linhas, conteudo igual a referencia
+  ✅ silver_pedidos: 1.802 linhas, conteudo igual a referencia
+  ✅ silver_itens: 4.439 linhas, conteudo igual a referencia
+
+✅ Etapa 1 conferida.
+```
+
+A conferência compara a sua tabela com uma **referência** construída a partir dos mesmos arquivos de origem: a contagem exata e o conteúdo, linha a linha. Como os dados têm semente fixa, a referência é a mesma em qualquer máquina.
+
+## 🧪 Experimente errar (recomendado)
+
+Na célula 1.2, veja que há clientes com duas linhas no bronze. Se o silver não deduplicar (ficar com as 340 linhas), a conferência aponta: `silver_clientes: 340 linhas, esperado 300`.
+
+Desfaça (`Ctrl + Z` na célula), rode de novo e confira até voltar o ✅. A conferência não mexe no seu trabalho: pode repetir à vontade.
+
+## ✍️ Sua vez
+
+Antes de rodar a célula de construir, **calcule de cabeça** quantas linhas o `silver_pedidos` deve ter: são 2.000 pedidos menos os que estão em rascunho. Confira o seu número com a célula `silver_pedidos.count()` depois.
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `... linhas, esperado ...` | Erro de contagem: reveja os filtros e as junções |
+| `a chave ... se repete` | Uma junção multiplicou linhas; agregue antes de juntar |
+| Travei de vez | `make gabarito e=1` aplica a resposta pronta |
+| Quero refazer do zero | `make refazer e=1` apaga as tabelas desta etapa |
+
+Mais casos no [FAQ](../../docs/faq.md).
+
+## ✅ Antes de seguir
+
+* [ ] Rodei o notebook inteiro, sem erro
+* [ ] `make conferir e=1` termina com **✅ Etapa 1 conferida**
+* [ ] Respondi a **Sua vez**
+
+
+---
+
+# ➡️ Continue em [trilha/02_primeiro_job_spark/README.md](../02_primeiro_job_spark/README.md)
