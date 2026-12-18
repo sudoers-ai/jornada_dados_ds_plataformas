@@ -58,7 +58,7 @@ A conferência compara a sua tabela com uma **referência** construída a partir
 
 ## 🧪 Experimente errar (recomendado)
 
-Na célula 1.2, veja que há clientes com duas linhas no bronze. Se o silver não deduplicar (ficar com as 340 linhas), a conferência aponta: `silver_clientes: 540 linhas, esperado 500`.
+Na célula 1.2, veja que há clientes com duas linhas no bronze. Se o silver não deduplicar (ficar com as 540 linhas), a conferência aponta: `silver_clientes: 540 linhas, esperado 500`.
 
 Desfaça (`Ctrl + Z` na célula), rode de novo e confira até voltar o ✅. A conferência não mexe no seu trabalho: pode repetir à vontade.
 
