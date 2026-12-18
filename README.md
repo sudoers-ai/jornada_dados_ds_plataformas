@@ -19,18 +19,25 @@ qualidade e documenta cada coluna — com a ajuda da IA e a revisão de uma pess
 * **Docker** e **Docker Compose v2** (o comando é `docker compose`, com espaço).
 * **make** (no Linux e no Mac já vem; no Windows, vem pelo WSL — veja abaixo).
 * **No Windows:** siga antes o guia [Preparando o Windows (WSL2)](docs/windows.md).
-* Memória: o Spark cabe em **8 GB**. Feche programas pesados.
+* Memória: o Spark cabe em **8 GB**. Disco: cerca de **3 GB** para as imagens da Jornada. Feche programas pesados.
 
-## Comece aqui
+## Instalar
+
+Você vai precisar do Docker aberto. Só isso.
 
 ```bash
 make verificar     # confere Docker, a porta e a memória ANTES de subir
-make subir         # sobe o JupyterLab com Spark e gera os dados (semente fixa)
+make instalar      # baixa as ferramentas prontas da Jornada (só na primeira vez)
+make subir         # liga tudo e deixa o ambiente pronto com os dados da Liga
 make status        # onde eu parei?
 ```
 
 Abra o JupyterLab em **http://localhost:9388**. Se a porta estiver ocupada, abra o
 `.env` e troque `PORTA_JUPYTER`.
+
+> Se um dia aparecer **"há versão nova"**, é porque a Jornada melhorou as ferramentas.
+> Enquanto você estiver no meio de um desafio, nada muda. Quando quiser atualizar,
+> feche os desafios abertos e rode `make atualizar`.
 
 ## A trilha (o passo a passo)
 
@@ -73,7 +80,7 @@ make dica c=j1         # travou? uma dica
 | `make progresso` | o seu placar na trilha |
 | `make cenario / dica / conferir c= / cenarios` | os chamados do dia a dia |
 | `make derruba` | para o container (mantém o seu trabalho) |
-| `make limpar` | remove o container e a imagem deste projeto |
+| `make limpar` | para e remove o container e a rede deste projeto (as imagens da Jornada ficam) |
 
 A lista completa está em [docs/comandos.md](docs/comandos.md). Dúvidas no
 [FAQ](docs/faq.md); os termos no [glossário](docs/glossario.md).

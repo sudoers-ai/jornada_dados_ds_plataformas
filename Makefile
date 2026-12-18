@@ -13,17 +13,33 @@ DC    := docker compose
 NO_JUPYTER := $(DC) exec -T jupyter
 PY    := $(NO_JUPYTER) python
 
+# as pecas comuns da familia (imagens + momento): instalar, atualizar,
+# restaurar-momento, conferir-momento, liga-momento-instalado.
+# Esta disciplina NAO tem banco: o momento (o universo da Liga) vem imutavel
+# na imagem liga-dados, num volume, e a extensao do curso so o le. Por isso o
+# "banco" do liga.mk aponta para o servico liga-dados e o momento e lido/
+# conferido por gerador.momento (dentro do container jupyter).
+LIGA_SERVICO_BANCO := liga-dados
+LIGA_VOLUME_BANCO  := momento
+LIGA_CMD_MOMENTO   := $(NO_JUPYTER) python -m gerador.momento qual
+LIGA_CMD_CONFERIR  := $(NO_JUPYTER) python -m gerador.momento conferir
+include liga.mk
+
 # os notebooks e as tabelas salvos ficam com o seu usuario
 export UID := $(shell id -u)
 export GID := $(shell id -g)
 
+# o Spark precisa que o UID dos containers exista em /etc/passwd (no runner e
+# 1001, fora da imagem): geramos ferramentas/.passwd e o montamos no compose.
+$(shell RUNUID=$(UID) RUNGID=$(GID) bash scripts/passwd.sh 2>/dev/null)
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 PORTA_JUPYTER ?= 9388
 export PORTA_JUPYTER
 
-.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        jupyter conferir progresso gabarito refazer rodar notebooks testar-trilha testar-docs \
+.PHONY: ajuda verificar instalar subir carregar status derruba limpar logs consertar diagnostico \
+        jupyter conferir progresso gabarito refazer rodar notebooks testar-trilha \
+        conferir-docs testar-docs testar-sem-solucao testar-com-solucao \
         cenario dica cenarios testar-cenarios
 
 ajuda:  ## mostra esta ajuda
@@ -42,8 +58,8 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, porta e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe o JupyterLab com Spark e gera os dados na primeira vez
-	$(DC) up -d --build
+subir: .liga.lock liga-aviso  ## sobe o JupyterLab com Spark e gera os dados na primeira vez
+	$(DC) up -d
 	@echo "aguardando o container ficar pronto..."
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh
@@ -125,10 +141,28 @@ notebooks:      ## (manutencao) gera os notebooks a partir de scripts/notebooks/
 testar-trilha:  ## (manutencao) roda os notebooks, em ordem, e confere tudo
 	@$(NO_JUPYTER) python tests/testar_trilha.py $(args)
 
-testar-docs:    ## (manutencao) confere links, comandos make e etapas da documentacao
+conferir-docs:  ## (manutencao) confere links, comandos make e etapas da documentacao
+	@python3 tests/conferir_docs.py
+
+testar-docs:    ## (manutencao) sentinela da familia + links, comandos make e etapas da documentacao
+	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
 	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
+
+# -------------------------------------------------------- provas (publico/privado)
+testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/testar_trilha.py --so-reprova
+	@$(NO_JUPYTER) python tests/testar_cenarios.py
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova privada) a trilha passa e as solucoes dos chamados aprovam (SOLUCOES=<pasta>)
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/testar_trilha.py
+	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
+	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
