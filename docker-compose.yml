@@ -17,7 +17,7 @@ name: jornada_dados_ds_plataformas
 services:
 
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
     container_name: jornada_dados_ds_plataformas_dados
     # popula o volume 'momento' com o conteudo da imagem e encerra
     command: ["true"]
@@ -25,7 +25,7 @@ services:
       - momento:/momento
 
   jupyter:
-    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA:-2027.1}
     container_name: jornada_dados_ds_plataformas_jupyter
     hostname: jupyter
     # roda com o SEU usuario: os notebooks e as tabelas que voce salvar ficam seus
@@ -41,7 +41,7 @@ services:
       SPARK_LOCAL_IP: 127.0.0.1
       PORTA_JUPYTER: "${PORTA_JUPYTER:-9388}"
       # o momento (universo da Liga) que a extensao do curso le
-      MOMENTO: ${MOMENTO}
+      MOMENTO: ${MOMENTO:-v1-padrao-2026-09}
       LIGA_MOMENTO_DIR: /momento
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9388}:8888"
