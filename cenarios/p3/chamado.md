@@ -16,3 +16,9 @@
 3. Confira: `make conferir c=p3`
 
 Compare as duas listas de colunas, nos dois sentidos.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38) — corte rápido
+<!-- videos:fim -->

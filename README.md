@@ -100,3 +100,40 @@ docs/          Windows, comandos, FAQ, glossário e a IA
 
 Os tokens de conhecimento, os prazos e a nota ficam na Jornada (o app). Este repositório só sabe da trilha
 e dos chamados.
+
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
+
+Cortes rápidos sobre pipelines, qualidade, governança e IA nos dados.
+
+**Plataformas e pipelines**
+
+- [Dados  De Petróleo Bruto a Respostas Claras e Valiosas](https://www.youtube.com/shorts/bsXnOU8YJAs)
+- [ETL ou ELT? A escolha certa faz diferença!](https://www.youtube.com/shorts/mx1U1QcI9pk)
+- [Como Spark Processa Dados  Particionamento é Essencial!](https://www.youtube.com/shorts/0MiaV2wY-gg)
+- [Data Mesh não é só uma moda](https://www.youtube.com/shorts/NBCD5AgqPBs)
+
+**Qualidade e governança**
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA)
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38)
+- [Governança de Machine Learning importa!](https://www.youtube.com/shorts/tRqdzuiGugA)
+- [A importância do versionamento de dados](https://www.youtube.com/shorts/kWVAAT_fgEs)
+
+**IA e dados**
+
+- [Ética na IA: Um Desafio Necessário](https://www.youtube.com/shorts/iVVYSlzRfgQ)
+- [Dados sintéticos são o futuro do teste de IA](https://www.youtube.com/shorts/dyS5cCTjBJE)
+- [Feature Store está mudando o jogo no Machine Learning](https://www.youtube.com/shorts/jC7NVm31doc)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do Curso Big Data para Engenheiro de Dados e da Jornada Engenheiro de Dados que não ficaram em nenhuma etapa da trilha.
+
+**Data lake e zonas**
+
+- [Zonas Data Lake](https://www.youtube.com/watch?v=LepiBOeFaIk)
+- [Aula 11 - O dia a dia do engenheiro de dados](https://www.youtube.com/watch?v=GXz5BNzqZlQ)
+<!-- videos:fim aprofundar -->

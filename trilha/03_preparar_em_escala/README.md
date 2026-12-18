@@ -14,9 +14,11 @@ A **base de análise** junta pedidos, itens e clientes numa tabela com **uma lin
 
 O erro clássico é **juntar antes de agregar** e multiplicar linhas. Some o valor de cada pedido primeiro; só depois agregue por cliente.
 
-> 📺 **Para revisar** (opcional). No canal da Liga (@TalkSudoers):
->
-> - [Curso Montando Data Lake para Engenheiro de Dados (Big Data) — Aula 01](https://www.youtube.com/watch?v=UhSOvKt2BrA)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 01](https://www.youtube.com/watch?v=UhSOvKt2BrA)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

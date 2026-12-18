@@ -147,6 +147,7 @@ conferir-docs:  ## (manutencao) confere links, comandos make e etapas da documen
 testar-docs:    ## (manutencao) sentinela da familia + links, comandos make e etapas da documentacao
 	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+	@$(MAKE) --no-print-directory conferir-videos
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/esperar.sh

@@ -12,10 +12,13 @@
 
 Agora a primeira transformação de verdade: o **faturamento por categoria**, só dos pedidos concluídos. Você faz de dois jeitos — pela **API de DataFrame** e por **Spark SQL** — e prova que dão o mesmo resultado. É o coração do Spark: você descreve a transformação, e a avaliação preguiçosa (*lazy*) decide como executar; a forma de escrever não muda a resposta.
 
-> 📺 **Para revisar** (opcional). No canal da Liga (@TalkSudoers):
->
-> - [Jornada ED · Aula 05 — Ingestão e Processamento](https://www.youtube.com/watch?v=Zf_tqpZoC0w)
-> - [Jornada ED · Aula 04 — SQL](https://www.youtube.com/watch?v=zKQw_96fhd8)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Como Spark Processa Dados  Particionamento é Essencial!](https://www.youtube.com/shorts/0MiaV2wY-gg) — corte rápido
+- [Aula 05 - Ingestão Processamento](https://www.youtube.com/watch?v=Zf_tqpZoC0w)
+- [Aula 04 -  SQL](https://www.youtube.com/watch?v=zKQw_96fhd8)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

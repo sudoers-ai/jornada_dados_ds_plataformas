@@ -12,11 +12,14 @@
 
 A IA **erra**. Nesta base ela marcou o **CPF** e o **e-mail** como `publico` — e são dados pessoais, que têm de ser `sensivel`. A revisão humana corrige, e o registro diz **por quem**. É o limite do uso de IA em metadados: ela propõe, a pessoa decide e assina.
 
-> 📺 **Para revisar** (opcional). No canal da Liga (@TalkSudoers):
->
-> - [Governança · Aula 02 — Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE)
-> - [Governança · Aula 03 — Ferramentas e metodologia para governança](https://www.youtube.com/watch?v=p-1COTAHoS4)
-> - [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Ética na IA: Um Desafio Necessário](https://www.youtube.com/shorts/iVVYSlzRfgQ) — corte rápido
+- [Aula 02 - Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE)
+- [Aula 03 - Ferramentas e metodologia para governança](https://www.youtube.com/watch?v=p-1COTAHoS4)
+- [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

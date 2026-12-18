@@ -17,11 +17,14 @@ O dado cru traz duas armadilhas que voltam na trilha inteira:
 1. **O cliente aparece duas vezes.** A Liga guarda o histórico de endereço: quem se mudou tem uma linha antiga e uma nova. São 540 linhas para 500 clientes.
 2. **Nem todo pedido fechou.** Há pedidos em rascunho, que não entram na análise.
 
-> 📺 **Para revisar** (opcional). No canal da Liga (@TalkSudoers):
->
-> - [Jornada ED · Aula 17 — Data Lake vs DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ)
-> - [Jornada ED · Aula 08 — Zonas e Camada Medalhão](https://www.youtube.com/watch?v=U2IR65IFoRo)
-> - [Jornada ED · Aula 12 — Formatos de Arquivo (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Dados  De Petróleo Bruto a Respostas Claras e Valiosas](https://www.youtube.com/shorts/bsXnOU8YJAs) — corte rápido
+- [Aula 17 -  Data Lake vs  DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ)
+- [Aula 08 -  Zonas  e Camada Medalhão](https://www.youtube.com/watch?v=U2IR65IFoRo)
+- [Aula 12 - Formatos de Arquivos (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 
