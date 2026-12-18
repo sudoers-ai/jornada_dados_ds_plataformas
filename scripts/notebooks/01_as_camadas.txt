@@ -10,8 +10,8 @@ responde perguntas (etapas 2 e 3).
 
 | Camada | O que é | Linhas |
 |---|---|---|
-| bronze | os CSV crus, tudo texto, sem mexer | clientes 340, pedidos 2000, itens 4908 |
-| silver | tipado, uma versão por cliente, sem rascunho | clientes 300, pedidos 1802, itens 4439 |
+| bronze | os CSV crus, tudo texto, sem mexer | clientes 540, pedidos 5000, itens 14976 |
+| silver | tipado, uma versão por cliente, sem rascunho | clientes 500, pedidos 4553, itens 13612 |
 === code
 from liga import spark, ler, conferir
 s = spark()
@@ -28,7 +28,7 @@ cru.show(3, truncate=False)
 ## 1.2 Por que o cliente aparece duas vezes
 
 A Liga guarda o histórico de endereço: quando alguém se muda, nasce uma linha nova.
-Por isso o bronze tem 340 linhas para 300 clientes. No silver, ficamos só com a
+Por isso o bronze tem 540 linhas para 500 clientes. No silver, ficamos só com a
 versão **mais recente** de cada cliente (a maior data_cadastro).
 === code
 from pyspark.sql import functions as f

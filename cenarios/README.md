@@ -33,10 +33,10 @@ são de documentação e qualidade: trabalham sobre arquivos em `chamados/`, sem
 | | O chamado | De |
 |---|---|---|
 | 🟢 j1 | "O que quer dizer esta coluna?" | Marina, do Marketing |
-| 🟢 j2 | "Esta lista pode ir para o parceiro?" | Téo, de Parcerias |
+| 🟢 j2 | "Esta lista pode ir para o parceiro?" | Renata, de Parcerias |
 | 🟢 j3 | "Um defeito passou pela validação" | Diego, da Engenharia de Dados |
 | 🟡 p1 | "A base tem cliente em dobro" | Lia, da Ciência de Dados |
-| 🟡 p2 | "O total gasto não bate com os pedidos" | Téo, de Parcerias |
+| 🟡 p2 | "O total gasto não bate com os pedidos" | Renata, de Parcerias |
 | 🟡 p3 | "O dicionário não bate com a base" | Marina, do Marketing |
 | 🔴 s1 | "A IA marcou um dado sensível como público" | Rafael, do Jurídico |
 | 🔴 s2 | "Até que valor um pedido é de verdade?" | Diego, da Engenharia de Dados |

@@ -34,7 +34,7 @@ make conferir e=2
 ```text
 Conferindo a etapa 2 - O primeiro job em Spark
 
-  ✅ gold_vendas_categoria: 6 linhas, conteudo igual a referencia
+  ✅ gold_vendas_categoria: 12 linhas, conteudo igual a referencia
 
 ✅ Etapa 2 conferida.
 ```

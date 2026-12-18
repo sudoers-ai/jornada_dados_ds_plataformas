@@ -35,7 +35,7 @@ make conferir e=3
 ```text
 Conferindo a etapa 3 - Preparar em escala
 
-  ✅ gold_base_cliente: 295 linhas, conteudo igual a referencia
+  ✅ gold_base_cliente: 495 linhas, conteudo igual a referencia
 
 ✅ Etapa 3 conferida.
 ```
@@ -50,7 +50,7 @@ Desfaça (`Ctrl + Z` na célula), rode de novo e confira até voltar o ✅. A co
 
 ## ✍️ Sua vez
 
-A base tem 295 linhas, mas a Liga tem 300 clientes. **Por que cinco ficaram de fora?** Escreva a sua resposta num comentário na última célula do notebook. (Dica: o que a base exige de um cliente para ele entrar?)
+A base tem 495 linhas, mas a Liga tem 500 clientes. **Por que cinco ficaram de fora?** Escreva a sua resposta num comentário na última célula do notebook. (Dica: o que a base exige de um cliente para ele entrar?)
 
 ## 🆘 Se deu errado
 
