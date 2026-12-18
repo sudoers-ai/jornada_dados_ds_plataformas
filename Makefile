@@ -1,0 +1,134 @@
+# ==========================================================================
+# Liga Sudoers - Plataformas de Dados para Ciencia de Dados - atalhos
+#
+#   make ajuda      lista tudo
+#
+# Dois atalhos acompanham a trilha inteira:
+#   make status          onde eu parei?   (os entregaveis de cada etapa)
+#   make conferir e=N    fiz certo?       (uma etapa, item por item)
+# ==========================================================================
+.DEFAULT_GOAL := ajuda
+SHELL := /bin/bash
+DC    := docker compose
+NO_JUPYTER := $(DC) exec -T jupyter
+PY    := $(NO_JUPYTER) python
+
+# os notebooks e as tabelas salvos ficam com o seu usuario
+export UID := $(shell id -u)
+export GID := $(shell id -g)
+
+$(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
+-include .env
+PORTA_JUPYTER ?= 9388
+export PORTA_JUPYTER
+
+.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+        jupyter conferir progresso gabarito refazer rodar notebooks testar-trilha testar-docs \
+        cenario dica cenarios testar-cenarios
+
+ajuda:  ## mostra esta ajuda
+	@echo ""
+	@echo "  Liga Sudoers - Plataformas de Dados para Ciencia de Dados"
+	@echo "  ---------------------------------------------------------------"
+	@grep -hE '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-16s\033[0m %s\n", $$1, $$2}'
+	@echo ""
+	@echo "  Etapas do make conferir e=N: 1 as camadas, 2 primeiro job Spark,"
+	@echo "  3 preparar em escala, 4 regras e dicionario, 5 a IA descreve, 6 a pessoa revisa"
+	@echo "  Chamados do dia a dia (depois da trilha): make cenarios"
+	@echo ""
+
+# ---------------------------------------------------------------- ambiente
+verificar:   ## confere Docker, porta e memoria ANTES de subir
+	@bash scripts/verificar.sh
+
+subir:       ## sobe o JupyterLab com Spark e gera os dados na primeira vez
+	$(DC) up -d --build
+	@echo "aguardando o container ficar pronto..."
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) bash carga/carregar.sh
+	@echo ""
+	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:$(PORTA_JUPYTER)"
+	@echo "  Primeira vez? Comece em trilha/01_as_camadas/README.md"
+	@echo "  Voltando?     make status mostra onde voce parou"
+	@echo ""
+
+carregar:    ## (re)gera os dados de origem (args=--limpar apaga o lago e refaz)
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) bash carga/carregar.sh $(args)
+
+status:      ## onde eu parei? os entregaveis de cada etapa
+	@bash scripts/status.sh
+
+derruba:     ## para o container (MANTEM os dados e o seu trabalho)
+	$(DC) down
+
+limpar:      ## para tudo e APAGA o ambiente deste projeto (o seu trabalho na pasta fica)
+	@SIM=$(SIM) bash scripts/limpar.sh
+
+logs:        ## segue os logs do JupyterLab
+	$(DC) logs -f jupyter
+
+consertar:   ## recria o container (NAO apaga os dados)
+	$(DC) up -d --force-recreate
+	@bash scripts/esperar.sh
+
+diagnostico: ## junta tudo que o instrutor precisa para te ajudar
+	@bash scripts/diagnostico.sh
+
+jupyter:     ## mostra o endereco do JupyterLab
+	@echo "  http://localhost:$(PORTA_JUPYTER)"
+
+# ---------------------------------------------------------------- provas
+conferir:    ## fiz certo? uma etapa (e=3) ou um chamado (c=j1); sem nada, todas
+	@bash scripts/esperar.sh
+	@if [ -n "$(e)" ]; then \
+	   $(PY) -m liga.conferir "$(e)"; \
+	 elif [ -n "$(c)" ]; then \
+	   bash scripts/cenario.sh conferir "$(c)"; \
+	 else \
+	   $(PY) -m liga.conferir; \
+	 fi
+
+progresso:   ## o seu placar: o que ja esta pronto na trilha
+	@bash scripts/esperar.sh
+	@$(PY) -m liga.progresso
+
+gabarito:    ## aplica a RESPOSTA pronta (make gabarito e=3; sem nada, todas)
+	@bash scripts/esperar.sh
+	@$(PY) -m liga.gabarito $(e)
+
+refazer:     ## apaga as tabelas de uma etapa para refazer (make refazer e=3)
+	@test -n "$(e)" || (echo "uso: make refazer e=<etapa>" && exit 1)
+	@$(PY) -m liga.refazer "$(e)"
+
+rodar:       ## roda um arquivo .py no container (make rodar f=chamados/j1.py)
+	@test -n "$(f)" || (echo "uso: make rodar f=caminho/do/arquivo.py" && exit 1)
+	@bash scripts/esperar.sh && $(PY) "$(f)"
+
+# ---------------------------------------------------------------- chamados do dia a dia
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos; a lista: make cenarios)" && exit 1)
+	@bash scripts/cenario.sh abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@bash scripts/cenario.sh dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@bash scripts/cenario.sh listar
+
+# ---------------------------------------------------------------- manutencao
+notebooks:      ## (manutencao) gera os notebooks a partir de scripts/notebooks/*.txt
+	@$(PY) scripts/gerar_notebooks.py
+
+testar-trilha:  ## (manutencao) roda os notebooks, em ordem, e confere tudo
+	@$(NO_JUPYTER) python tests/testar_trilha.py $(args)
+
+testar-docs:    ## (manutencao) confere links, comandos make e etapas da documentacao
+	@python3 tests/conferir_docs.py
+
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
+	@bash scripts/esperar.sh
+	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
+	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r

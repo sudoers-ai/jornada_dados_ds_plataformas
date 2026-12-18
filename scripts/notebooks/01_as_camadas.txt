@@ -1,0 +1,50 @@
+=== md
+# Etapa 1 — As camadas: do dado bruto à análise
+
+> **Trilha:** **1** · 2 · 3 · 4 · 5 · 6 — roteiro em trilha/01_as_camadas/README.md
+
+Você recebeu três arquivos crus da Liga Sudoers (clientes, pedidos e itens) e vai
+levá-los do **bronze** (como vieram) ao **silver** (limpos e tipados). É o caminho
+que toda plataforma de dados faz: bronze guarda o original, silver arruma, gold
+responde perguntas (etapas 2 e 3).
+
+| Camada | O que é | Linhas |
+|---|---|---|
+| bronze | os CSV crus, tudo texto, sem mexer | clientes 340, pedidos 2000, itens 4908 |
+| silver | tipado, uma versão por cliente, sem rascunho | clientes 300, pedidos 1802, itens 4439 |
+=== code
+from liga import spark, ler, conferir
+s = spark()
+=== md
+## 1.1 Olhando o dado cru
+
+Os arquivos de origem estão em dados/origem/. Repare: no bronze lemos **tudo como
+texto** — é a camada da fidelidade ao original, não a do conserto.
+=== code
+cru = s.read.option("header", True).csv("dados/origem/clientes.csv")
+print("linhas no CSV cru de clientes:", cru.count())
+cru.show(3, truncate=False)
+=== md
+## 1.2 Por que o cliente aparece duas vezes
+
+A Liga guarda o histórico de endereço: quando alguém se muda, nasce uma linha nova.
+Por isso o bronze tem 340 linhas para 300 clientes. No silver, ficamos só com a
+versão **mais recente** de cada cliente (a maior data_cadastro).
+=== code
+from pyspark.sql import functions as f
+cru.groupBy("cliente_id").count().filter("count > 1").show(5)
+=== md
+## 1.3 Construir bronze e silver
+
+A célula abaixo constrói as seis tabelas (bronze e silver) no seu lago,
+dados/lakehouse/. É o mesmo código que o make gabarito aplica. Depois de rodar,
+as tabelas ficam salvas em Parquet — uma pasta por tabela.
+=== code
+@construir 1
+=== md
+## 1.4 Conferir a etapa
+
+A conferência compara cada tabela sua com uma referência construída a partir dos
+mesmos arquivos de origem: a contagem exata e o conteúdo, linha a linha.
+=== code
+conferir(1)

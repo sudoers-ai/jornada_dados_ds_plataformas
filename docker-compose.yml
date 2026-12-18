@@ -1,0 +1,38 @@
+# ==========================================================================
+# Liga Sudoers - Plataformas de Dados para Ciencia de Dados
+#
+#   jupyter   JupyterLab com PySpark (modo local): onde voce trabalha
+#
+# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# O Spark roda dentro do container, sem cluster. A porta so fica visivel na
+# sua maquina (127.0.0.1).
+# ==========================================================================
+name: jornada_dados_ds_plataformas
+
+services:
+
+  jupyter:
+    build: ./ferramentas
+    image: jornada_dados_ds_plataformas/jupyter
+    container_name: jornada_dados_ds_plataformas_jupyter
+    # roda com o SEU usuario: os notebooks e as tabelas que voce salvar ficam seus
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PYTHONPATH: /app
+      PORTA_JUPYTER: "${PORTA_JUPYTER:-9388}"
+    ports:
+      - "127.0.0.1:${PORTA_JUPYTER:-9388}:8888"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [plataformas_net]
+
+networks:
+  plataformas_net:
+    name: jornada_dados_ds_plataformas_net

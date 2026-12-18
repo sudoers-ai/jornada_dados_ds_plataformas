@@ -1,0 +1,9 @@
+.env
+dados/
+catalogo/
+chamados/
+saida/
+.cenarios.json
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

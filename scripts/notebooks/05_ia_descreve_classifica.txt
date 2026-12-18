@@ -1,0 +1,30 @@
+=== md
+# Etapa 5 — A IA descreve e classifica
+
+> **Trilha:** 1 · 2 · 3 · 4 · **5** · 6 — roteiro em trilha/05_ia_descreve_classifica/README.md
+
+O cientista espera uma semana por uma tabela porque ninguém sabe o que cada coluna
+quer dizer. A IA ajuda: para cada coluna de gold_base_cliente, ela gera uma
+**descrição** e uma **classificação** (publico, interno ou sensivel). A saída é
+gravada e determinística — a mesma em qualquer máquina (ver docs/ia.md).
+=== code
+from liga import spark, ler, conferir
+import json
+s = spark()
+ler("gold_base_cliente").printSchema()
+=== md
+## 5.1 Gerar o dicionário
+
+A célula lê a saída da IA e escreve catalogo/dicionario.json: uma entrada por
+coluna, com tipo, descrição e classificação.
+=== code
+@construir 5
+=== code
+print(open("catalogo/dicionario.json", encoding="utf-8").read())
+=== md
+## 5.2 Conferir
+
+A conferência checa que **toda** coluna tem descrição e uma classificação válida.
+Se a IA deixou alguma coluna de fora, o ❌ diz qual.
+=== code
+conferir(5)

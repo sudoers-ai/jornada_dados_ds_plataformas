@@ -1,0 +1,32 @@
+=== md
+# Etapa 4 — Regras e dicionário
+
+> **Trilha:** 1 · 2 · 3 · **4** · 5 · 6 — roteiro em trilha/04_regras_e_dicionario/README.md
+
+Chegou o lote do dia (dados/lote/pedidos_novos.csv): 200 pedidos bons e 12 com
+defeito plantado. As **regras de qualidade** barram o que está errado antes de
+entrar na plataforma: cliente inexistente, valor não positivo, status ou canal
+fora do domínio, data inválida, valor absurdo.
+=== code
+from liga import spark, ler, conferir
+from pyspark.sql import functions as f
+s = spark()
+=== md
+## 4.1 O lote chega sujo
+
+Veja o tamanho do lote e espie as últimas linhas, que trazem os defeitos:
+=== code
+lote = s.read.option("header", True).csv("dados/lote/pedidos_novos.csv")
+print("linhas no lote:", lote.count())
+lote.orderBy(f.col("pedido_id").desc()).show(12, truncate=False)
+=== md
+## 4.2 Aplicar as regras e conferir
+
+A célula constrói gold_lote_aprovado (os 200 bons) e gold_lote_reprovado (os 12
+defeitos, cada um com o motivo). A conferência checa as contagens e se os 12
+defeitos plantados foram todos barrados.
+=== code
+@construir 4
+=== code
+ler("gold_lote_reprovado").orderBy("pedido_id").show(truncate=False)
+conferir(4)

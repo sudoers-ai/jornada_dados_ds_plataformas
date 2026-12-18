@@ -1,0 +1,32 @@
+=== md
+# Etapa 6 — A pessoa revisa
+
+> **Trilha:** 1 · 2 · 3 · 4 · 5 · **6** — roteiro em trilha/06_a_pessoa_revisa/README.md
+
+A IA erra. Nesta base ela marcou o **CPF** e o **e-mail** como "publico" — e são
+dados pessoais, que têm de ser **sensivel**. A revisão humana corrige, e o registro
+diz **por quem**. É o limite do uso de IA em metadados: ela propõe, a pessoa decide.
+=== code
+from liga import spark, ler, conferir
+import json
+s = spark()
+dic = json.load(open("catalogo/dicionario.json", encoding="utf-8"))
+for c in ("cpf", "email"):
+    print(c, "->", dic["colunas"][c]["classificacao"])
+=== md
+## 6.1 Corrigir e registrar
+
+A célula corrige as duas classificações para "sensivel" e grava
+catalogo/revisao.json com quem revisou e quando. Em uso real, você troca o nome
+"equipe de dados" pelo seu.
+=== code
+@construir 6
+=== code
+print(open("catalogo/revisao.json", encoding="utf-8").read())
+=== md
+## 6.2 Conferir
+
+A conferência checa que CPF e e-mail estão como "sensivel" e que a revisão diz por
+quem. Com o ✅, a trilha termina — siga para os chamados (make cenarios).
+=== code
+conferir(6)

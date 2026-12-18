@@ -1,0 +1,37 @@
+=== md
+# Etapa 3 — Preparar em escala
+
+> **Trilha:** 1 · 2 · **3** · 4 · 5 · 6 — roteiro em trilha/03_preparar_em_escala/README.md
+
+A base de análise junta pedidos, itens e clientes numa tabela com **uma linha por
+cliente**: quantos pedidos fez, quanto gastou, o ticket médio e há quantos dias
+comprou pela última vez. Três técnicas aparecem: **junção**, **agregação** e
+**cache** (guardar na memória o resultado reaproveitado).
+=== code
+from liga import spark, ler, conferir
+from pyspark.sql import functions as f
+s = spark()
+=== md
+## 3.1 O grão: uma linha por cliente
+
+O erro clássico é juntar antes de agregar e multiplicar linhas. Primeiro somamos o
+valor de cada pedido; depois agregamos por cliente. A gold_base_cliente tem 295
+linhas: os clientes que já fecharam ao menos um pedido.
+=== code
+itens = ler("silver_itens")
+pedidos = ler("silver_pedidos").filter(f.col("status") == "concluido")
+valor_pedido = (itens.join(pedidos.select("pedido_id", "cliente_id"), "pedido_id")
+                .groupBy("pedido_id", "cliente_id")
+                .agg(f.round(f.sum("valor"), 2).alias("valor_pedido"))
+                .cache())
+print("pedidos concluidos com valor:", valor_pedido.count())
+=== md
+## 3.2 Construir e conferir
+
+A célula constrói a gold_base_cliente (junção com os clientes, recência em relação
+a 2026-09-01) e salva no lago. A conferência checa o grão (sem cliente repetido) e
+o conteúdo.
+=== code
+@construir 3
+=== code
+conferir(3)
