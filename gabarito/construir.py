@@ -134,8 +134,8 @@ def qualidade_lote(spark, raiz):
     motivo = (f.when(~f.col("cliente_id").isin(ids), f.lit("cliente inexistente"))
               .when(f.col("valor").isNull() | (f.col("valor") <= 0), f.lit("valor nao positivo"))
               .when(f.col("valor") >= 1000000, f.lit("valor absurdo (outlier)"))
-              .when(~f.col("status").isin(STATUS_VALIDOS), f.lit("status fora do dominio"))
-              .when(~f.col("canal").isin(CANAIS_VALIDOS), f.lit("canal fora do dominio"))
+              .when(f.col("status").isNull() | ~f.col("status").isin(STATUS_VALIDOS), f.lit("status fora do dominio"))
+              .when(f.col("canal").isNull() | ~f.col("canal").isin(CANAIS_VALIDOS), f.lit("canal fora do dominio"))
               .when(f.col("data_valida").isNull() | (f.col("data_valida") < f.lit("2026-01-01").cast("date")),
                     f.lit("data invalida"))
               .otherwise(f.lit(None)))
