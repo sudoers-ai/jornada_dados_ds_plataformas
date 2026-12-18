@@ -17,6 +17,7 @@ O erro clássico é **juntar antes de agregar** e multiplicar linhas. Some o val
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
 
+- [ETL ou ELT? A escolha certa faz diferença!](https://www.youtube.com/shorts/mx1U1QcI9pk) — corte rápido
 - [Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 01](https://www.youtube.com/watch?v=UhSOvKt2BrA)
 <!-- videos:fim -->
 

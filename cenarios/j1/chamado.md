@@ -18,7 +18,9 @@ Dica de onde olhar: a coluna está em `gold_base_cliente`, e o `make cenario` de
 amostra em `chamados/amostra_j1.csv`.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38) — corte rápido
 <!-- videos:fim -->

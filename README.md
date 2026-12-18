@@ -136,4 +136,12 @@ Aulas do Curso Big Data para Engenheiro de Dados e da Jornada Engenheiro de Dado
 
 - [Zonas Data Lake](https://www.youtube.com/watch?v=LepiBOeFaIk)
 - [Aula 11 - O dia a dia do engenheiro de dados](https://www.youtube.com/watch?v=GXz5BNzqZlQ)
+
+**Do dado bruto à análise**
+
+- [Capítulo 05 — A Indústria da Transformação: Do Petróleo ao SQL](https://medium.com/@aquino.vale/cap%C3%ADtulo-05-a-ind%C3%BAstria-da-transforma%C3%A7%C3%A3o-do-petr%C3%B3leo-ao-sql-fce91374c7b0) — artigo
+
+**Processamento em larga escala**
+
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
 <!-- videos:fim aprofundar -->
