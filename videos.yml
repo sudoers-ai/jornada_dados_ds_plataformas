@@ -86,17 +86,14 @@ artigos_etapas:
 artigos_chamados:
   j1:
     - dcceb5b874f2
-  j2:
-    - dcceb5b874f2
-  p3:
-    - dcceb5b874f2
-  s1:
-    - dcceb5b874f2
 artigos_aprofundar:
   Do dado bruto à análise:
     - fce91374c7b0
     - 8a614d8c9302
-    - 9fc79c5e6d60
   Processamento em larga escala:
     - 5111ea82dfce
     - 8bac3aab6705
+
+# Desafio Bilingue: artigos em ingles (so ids), no fim de "Para aprofundar".
+desafio_bilingue:
+  - 9fc79c5e6d60

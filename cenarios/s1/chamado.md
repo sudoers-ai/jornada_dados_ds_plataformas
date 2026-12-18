@@ -16,11 +16,3 @@
 3. Confira: `make conferir c=s1`
 
 Lembre do j2: CPF e e-mail são dados pessoais (sensíveis).
-
-<!-- videos:inicio -->
-## 💡 Dica de apoio (grátis)
-
-Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
-
-- [Um pouco de governança](https://medium.com/@aquino.vale/um-pouco-de-governan%C3%A7a-dcceb5b874f2) — artigo
-<!-- videos:fim -->
