@@ -12,7 +12,7 @@
 ## Como resolver
 
 1. Abra `chamados/ia_s1.json`: é a classificação que a IA deu para cada coluna.
-2. No `chamados/s1.py`, preencha `CORRIGIR` (as colunas que a IA errou, com a classe certa), `MARCADAS_PUBLICO` (quantas a IA marcou como público), `TAXA_ERRO` (fração dessas que eram sensíveis) e `PUBLICAR_DIRETO` ("sim" ou "nao").
+2. No `chamados/s1.py`, preencha `CORRIGIR` (as colunas que a IA errou, com a classe certa), `MARCADAS_PUBLICO` (quantas a IA marcou como público), `TAXA_ERRO` (fração dessas que eram sensíveis) e `PUBLICAR_DIRETO` ("sim" ou "não").
 3. Confira: `make conferir c=s1`
 
 Lembre do j2: CPF e e-mail são dados pessoais (sensíveis).

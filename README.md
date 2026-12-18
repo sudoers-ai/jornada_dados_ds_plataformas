@@ -1,6 +1,8 @@
 # 🛰️ Liga Sudoers — Plataformas de Dados para Ciência de Dados
 
-> Disciplina do MBA de Data Science. Ambiente 100% Docker, autocontido: você não
+<!-- JORNADA_NOME: pendente -->
+
+> Parte da **Jornada de Dados**. Ambiente 100% Docker, autocontido: você não
 > instala nada na máquina além do Docker. O processamento é em **Apache Spark**
 > (modo local, dentro do container), e tudo o que você constrói fica num **lago**
 > de arquivos Parquet, do bronze ao catálogo.
@@ -89,5 +91,5 @@ catalogo/      o dicionário e a revisão                      (fora do git)
 docs/          Windows, comandos, FAQ, glossário e a IA
 ```
 
-As moedas, os prazos e a nota ficam na Jornada (o app). Este repositório só sabe da trilha
+Os tokens de conhecimento, os prazos e a nota ficam na Jornada (o app). Este repositório só sabe da trilha
 e dos chamados.

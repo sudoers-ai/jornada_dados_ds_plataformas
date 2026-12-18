@@ -25,22 +25,22 @@ são de documentação e qualidade: trabalham sobre arquivos em `chamados/`, sem
 * **A conferência refaz a conta:** o `j1` lê a descrição e a classificação, o `j2` a lista
   de colunas, o `j3` roda a validação do aluno sobre o lote.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
-* **O repositório não sabe de moedas.** O relógio, o preço das dicas e as moedas são da Jornada.
+* **O repositório não sabe de tokens.** O relógio, o preço das dicas e os tokens de conhecimento são da Jornada.
 * **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
 
 ## Os nove chamados
 
-| | O chamado | O que há por trás | Situação |
-|---|---|---|---|
-| 🟢 j1 | "O que quer dizer esta coluna?" | falta a descrição e a classificação de uma coluna | ✅ pronto |
-| 🟢 j2 | "Esta lista pode ir para o parceiro?" | é preciso separar o que é público do que é pessoal | ✅ pronto |
-| 🟢 j3 | "Um defeito passou pela validação" | falta a regra do valor positivo | ✅ pronto |
-| 🟡 p1 | "A base tem cliente em dobro" | a dimensão de clientes não foi deduplicada | ✅ pronto |
-| 🟡 p2 | "O total gasto não bate com os pedidos" | a junção com os itens repetiu o valor do pedido | ✅ pronto |
-| 🟡 p3 | "O dicionário não bate com a base" | o dicionário saiu de sincronia com a tabela | ✅ pronto |
-| 🔴 s1 | "A IA marcou um dado sensível como público" | não publicar a classificação da IA sem revisão humana | ✅ pronto |
-| 🔴 s2 | "Até que valor um pedido é de verdade?" | escolher o limite de outlier (barrar o erro, não o cliente) | ✅ pronto |
-| 🔴 s3 | "Guardar a base pronta ou calcular a cada consulta?" | materializar a gold compensa com muitas leituras | ✅ pronto |
+| | O chamado | De |
+|---|---|---|
+| 🟢 j1 | "O que quer dizer esta coluna?" | Marina, do Marketing |
+| 🟢 j2 | "Esta lista pode ir para o parceiro?" | Téo, de Parcerias |
+| 🟢 j3 | "Um defeito passou pela validação" | Diego, da Engenharia de Dados |
+| 🟡 p1 | "A base tem cliente em dobro" | Lia, da Ciência de Dados |
+| 🟡 p2 | "O total gasto não bate com os pedidos" | Téo, de Parcerias |
+| 🟡 p3 | "O dicionário não bate com a base" | Marina, do Marketing |
+| 🔴 s1 | "A IA marcou um dado sensível como público" | Rafael, do Jurídico |
+| 🔴 s2 | "Até que valor um pedido é de verdade?" | Diego, da Engenharia de Dados |
+| 🔴 s3 | "Guardar a base pronta ou calcular a cada consulta?" | Lia, da Ciência de Dados |
 
 Os nove chamados seguem a ordem `j1 j2 j3 p1 p2 p3 s1 s2 s3` do motor. O Júnior
 documenta e verifica; o Pleno diagnostica; o Sênior decide, com o trade-off em número.
