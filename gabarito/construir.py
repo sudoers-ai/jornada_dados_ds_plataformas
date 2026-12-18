@@ -130,7 +130,7 @@ def qualidade_lote(spark, raiz):
             .withColumn("pedido_id", f.col("pedido_id").cast(IntegerType()))
             .withColumn("cliente_id", f.col("cliente_id").cast(IntegerType()))
             .withColumn("valor", f.col("valor").cast("double"))
-            .withColumn("data_valida", f.to_date("data_pedido")))
+            .withColumn("data_valida", f.try_to_date("data_pedido")))
     motivo = (f.when(~f.col("cliente_id").isin(ids), f.lit("cliente inexistente"))
               .when(f.col("valor").isNull() | (f.col("valor") <= 0), f.lit("valor nao positivo"))
               .when(f.col("valor") >= 1000000, f.lit("valor absurdo (outlier)"))
