@@ -1,6 +1,6 @@
 # Esta lista pode ir para o parceiro?
 
-**De:** Téo, de Parcerias
+**De:** Renata, de Parcerias
 
 > Fechamos uma ação com um parceiro **externo** e vou mandar uma lista de clientes da
 > base `gold_base_cliente` para ele. Quais colunas eu posso incluir sem vazar nada? Não

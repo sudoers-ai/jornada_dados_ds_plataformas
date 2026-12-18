@@ -12,10 +12,16 @@
 
 Chegou o lote do dia: 200 pedidos bons e **12 com defeito plantado**. As **regras de qualidade** barram o que está errado antes de entrar na plataforma — cliente inexistente, valor não positivo, status ou canal fora do domínio, data inválida, valor absurdo. Cada defeito é barrado com um **motivo**, que vira metadado da carga.
 
-> 📺 **Para revisar** (opcional). No canal da Liga (@TalkSudoers):
->
-> - [Governança · Aula 01 — Qualidade em Dados](https://www.youtube.com/watch?v=FdxxQfWHMeQ)
-> - [Governança · Aula 02 — Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE)
+> 💡 No Spark 4 (modo ANSI), converter uma data inválida com `to_date` daria **erro** e derrubaria o job. A trilha usa `try_to_date`, que devolve **nulo** em vez de quebrar — e a regra barra o nulo como «data invalida». É o padrão para validar dado sujo em ANSI: converter com tolerância, depois barrar pelo resultado.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos e artigos desta etapa
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+- [Aula 01 - Qualidade em Dados](https://www.youtube.com/watch?v=FdxxQfWHMeQ)
+- [Aula 02 - Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE)
+- [Um pouco de governança](https://medium.com/@aquino.vale/um-pouco-de-governan%C3%A7a-dcceb5b874f2) — artigo
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

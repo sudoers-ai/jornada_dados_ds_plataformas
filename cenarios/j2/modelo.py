@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Chamado j2 — Teo, de Parcerias, vai mandar uma lista para um parceiro EXTERNO.
+# Chamado j2 — Renata, de Parcerias, vai mandar uma lista para um parceiro EXTERNO.
 # Quais colunas de gold_base_cliente podem sair?
 #
 # A classificacao revisada de cada coluna (etapa 6):

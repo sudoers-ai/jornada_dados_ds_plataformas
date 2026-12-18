@@ -1,4 +1,6 @@
 .env
+.liga.lock
+/ferramentas/.passwd
 dados/
 catalogo/
 chamados/

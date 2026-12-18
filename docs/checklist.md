@@ -15,7 +15,7 @@ Marque cada item só depois de ver a evidência. `make status` mostra onde você
 ### 1) As camadas
 
 * [ ] Rodei `01_as_camadas` inteiro, sem erro
-* [ ] `make conferir e=1`: **Etapa 1 conferida** (bronze 340/2000/4908, silver 300/1802/4439)
+* [ ] `make conferir e=1`: **Etapa 1 conferida** (bronze 540/5000/14976, silver 500/4553/13612)
 * [ ] Respondi a **Sua vez**
 
 ### 2) O primeiro job em Spark
@@ -25,7 +25,7 @@ Marque cada item só depois de ver a evidência. `make status` mostra onde você
 
 ### 3) Preparar em escala
 
-* [ ] A base tem uma linha por cliente (295 linhas)
+* [ ] A base tem uma linha por cliente (495 linhas)
 * [ ] Fiz o "experimente errar" e vi a chave se repetir
 * [ ] `make conferir e=3`: **Etapa 3 conferida**
 

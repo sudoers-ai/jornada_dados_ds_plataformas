@@ -14,9 +14,12 @@ A **base de análise** junta pedidos, itens e clientes numa tabela com **uma lin
 
 O erro clássico é **juntar antes de agregar** e multiplicar linhas. Some o valor de cada pedido primeiro; só depois agregue por cliente.
 
-> 📺 **Para revisar** (opcional). No canal da Liga (@TalkSudoers):
->
-> - [Curso Montando Data Lake para Engenheiro de Dados (Big Data) — Aula 01](https://www.youtube.com/watch?v=UhSOvKt2BrA)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [ETL ou ELT? A escolha certa faz diferença!](https://www.youtube.com/shorts/mx1U1QcI9pk) — corte rápido
+- [Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 01](https://www.youtube.com/watch?v=UhSOvKt2BrA)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 
@@ -35,7 +38,7 @@ make conferir e=3
 ```text
 Conferindo a etapa 3 - Preparar em escala
 
-  ✅ gold_base_cliente: 295 linhas, conteudo igual a referencia
+  ✅ gold_base_cliente: 495 linhas, conteudo igual a referencia
 
 ✅ Etapa 3 conferida.
 ```
@@ -50,7 +53,7 @@ Desfaça (`Ctrl + Z` na célula), rode de novo e confira até voltar o ✅. A co
 
 ## ✍️ Sua vez
 
-A base tem 295 linhas, mas a Liga tem 300 clientes. **Por que cinco ficaram de fora?** Escreva a sua resposta num comentário na última célula do notebook. (Dica: o que a base exige de um cliente para ele entrar?)
+A base tem 495 linhas, mas a Liga tem 500 clientes. **Por que cinco ficaram de fora?** Escreva a sua resposta num comentário na última célula do notebook. (Dica: o que a base exige de um cliente para ele entrar?)
 
 ## 🆘 Se deu errado
 

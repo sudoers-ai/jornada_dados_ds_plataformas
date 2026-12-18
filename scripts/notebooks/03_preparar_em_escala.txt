@@ -15,7 +15,7 @@ s = spark()
 ## 3.1 O grão: uma linha por cliente
 
 O erro clássico é juntar antes de agregar e multiplicar linhas. Primeiro somamos o
-valor de cada pedido; depois agregamos por cliente. A gold_base_cliente tem 295
+valor de cada pedido; depois agregamos por cliente. A gold_base_cliente tem 495
 linhas: os clientes que já fecharam ao menos um pedido.
 === code
 itens = ler("silver_itens")

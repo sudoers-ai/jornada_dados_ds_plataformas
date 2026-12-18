@@ -12,11 +12,14 @@
 
 O cientista espera uma semana por uma tabela porque ninguém sabe o que cada coluna quer dizer. A IA ajuda: para **cada coluna** de `gold_base_cliente`, ela gera uma **descrição** e uma **classificação** — `publico`, `interno` ou `sensivel`. A saída da IA neste repositório é **gravada e determinística** (a mesma em qualquer máquina); o porquê está em [docs/ia.md](../../docs/ia.md).
 
-> 📺 **Para revisar** (opcional). No canal da Liga (@TalkSudoers):
->
-> - [Governança · Aula 02 — Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE)
-> - [Governança · Aula 03 — Ferramentas e metodologia para governança](https://www.youtube.com/watch?v=p-1COTAHoS4)
-> - [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Governança de Machine Learning importa!](https://www.youtube.com/shorts/tRqdzuiGugA) — corte rápido
+- [Aula 02 - Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE)
+- [Aula 03 - Ferramentas e metodologia para governança](https://www.youtube.com/watch?v=p-1COTAHoS4)
+- [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

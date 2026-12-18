@@ -1,6 +1,6 @@
 # O total gasto não bate com os pedidos
 
-**De:** Téo, de Parcerias
+**De:** Renata, de Parcerias
 
 > Pedi para alguém calcular o total gasto por cliente e o número veio **alto demais**:
 > um cliente que fez dois pedidos de R$ 100 e R$ 200 apareceu com R$ 400. A conta

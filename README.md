@@ -19,18 +19,25 @@ qualidade e documenta cada coluna — com a ajuda da IA e a revisão de uma pess
 * **Docker** e **Docker Compose v2** (o comando é `docker compose`, com espaço).
 * **make** (no Linux e no Mac já vem; no Windows, vem pelo WSL — veja abaixo).
 * **No Windows:** siga antes o guia [Preparando o Windows (WSL2)](docs/windows.md).
-* Memória: o Spark cabe em **8 GB**. Feche programas pesados.
+* Memória: o Spark cabe em **8 GB**. Disco: cerca de **3 GB** para as imagens da Jornada. Feche programas pesados.
 
-## Comece aqui
+## Instalar
+
+Você vai precisar do Docker aberto. Só isso.
 
 ```bash
 make verificar     # confere Docker, a porta e a memória ANTES de subir
-make subir         # sobe o JupyterLab com Spark e gera os dados (semente fixa)
+make instalar      # baixa as ferramentas prontas da Jornada (só na primeira vez)
+make subir         # liga tudo e deixa o ambiente pronto com os dados da Liga
 make status        # onde eu parei?
 ```
 
 Abra o JupyterLab em **http://localhost:9388**. Se a porta estiver ocupada, abra o
 `.env` e troque `PORTA_JUPYTER`.
+
+> Se um dia aparecer **"há versão nova"**, é porque a Jornada melhorou as ferramentas.
+> Enquanto você estiver no meio de um desafio, nada muda. Quando quiser atualizar,
+> feche os desafios abertos e rode `make atualizar`.
 
 ## A trilha (o passo a passo)
 
@@ -73,7 +80,7 @@ make dica c=j1         # travou? uma dica
 | `make progresso` | o seu placar na trilha |
 | `make cenario / dica / conferir c= / cenarios` | os chamados do dia a dia |
 | `make derruba` | para o container (mantém o seu trabalho) |
-| `make limpar` | remove o container e a imagem deste projeto |
+| `make limpar` | para e remove o container e a rede deste projeto (as imagens da Jornada ficam) |
 
 A lista completa está em [docs/comandos.md](docs/comandos.md). Dúvidas no
 [FAQ](docs/faq.md); os termos no [glossário](docs/glossario.md).
@@ -93,3 +100,54 @@ docs/          Windows, comandos, FAQ, glossário e a IA
 
 Os tokens de conhecimento, os prazos e a nota ficam na Jornada (o app). Este repositório só sabe da trilha
 e dos chamados.
+
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
+
+Cortes rápidos sobre pipelines, qualidade, governança e IA nos dados.
+
+**Plataformas e pipelines**
+
+- [Dados  De Petróleo Bruto a Respostas Claras e Valiosas](https://www.youtube.com/shorts/bsXnOU8YJAs)
+- [ETL ou ELT? A escolha certa faz diferença!](https://www.youtube.com/shorts/mx1U1QcI9pk)
+- [Como Spark Processa Dados  Particionamento é Essencial!](https://www.youtube.com/shorts/0MiaV2wY-gg)
+- [Data Mesh não é só uma moda](https://www.youtube.com/shorts/NBCD5AgqPBs)
+
+**Qualidade e governança**
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA)
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38)
+- [Governança de Machine Learning importa!](https://www.youtube.com/shorts/tRqdzuiGugA)
+- [A importância do versionamento de dados](https://www.youtube.com/shorts/kWVAAT_fgEs)
+
+**IA e dados**
+
+- [Ética na IA: Um Desafio Necessário](https://www.youtube.com/shorts/iVVYSlzRfgQ)
+- [Dados sintéticos são o futuro do teste de IA](https://www.youtube.com/shorts/dyS5cCTjBJE)
+- [Feature Store está mudando o jogo no Machine Learning](https://www.youtube.com/shorts/jC7NVm31doc)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do Curso Big Data para Engenheiro de Dados e da Jornada Engenheiro de Dados que não ficaram em nenhuma etapa da trilha.
+
+**Data lake e zonas**
+
+- [Zonas Data Lake](https://www.youtube.com/watch?v=LepiBOeFaIk)
+- [Aula 11 - O dia a dia do engenheiro de dados](https://www.youtube.com/watch?v=GXz5BNzqZlQ)
+
+**Do dado bruto à análise**
+
+- [Capítulo 05 — A Indústria da Transformação: Do Petróleo ao SQL](https://medium.com/@aquino.vale/cap%C3%ADtulo-05-a-ind%C3%BAstria-da-transforma%C3%A7%C3%A3o-do-petr%C3%B3leo-ao-sql-fce91374c7b0) — artigo
+- [Engenharia de Dados e sua importância nos dias atuais](https://medium.com/@aquino.vale/engenharia-de-dados-e-sua-import%C3%A2ncia-nos-dias-atuais-8a614d8c9302) — artigo
+
+**Processamento em larga escala**
+
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
+- [Capítulo 3: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital](https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-gr%C3%A3o-o-dado-e-a-m%C3%A1quina-a-nova-cadeia-produtiva-digital-8bac3aab6705) — artigo
+
+🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, em inglês, para ganhar a insígnia Bilíngue.
+
+- [Why a Data Mart?](https://medium.com/@aquino.vale/why-a-data-mart-9fc79c5e6d60)
+<!-- videos:fim aprofundar -->

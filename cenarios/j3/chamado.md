@@ -15,3 +15,11 @@
 3. Confira: `make conferir c=j3`
 
 Não mexa no lote: ele chega assim, e é a validação que precisa pegar o defeito.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+<!-- videos:fim -->

@@ -16,3 +16,11 @@
 3. Confira: `make conferir c=s2`
 
 Subir demais deixa passar erro; descer demais barra cliente de verdade.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+<!-- videos:fim -->

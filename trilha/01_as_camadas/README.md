@@ -14,14 +14,18 @@ Toda plataforma de dados organiza o dado em **camadas**. O **bronze** guarda o a
 
 O dado cru traz duas armadilhas que voltam na trilha inteira:
 
-1. **O cliente aparece duas vezes.** A Liga guarda o histórico de endereço: quem se mudou tem uma linha antiga e uma nova. São 340 linhas para 300 clientes.
+1. **O cliente aparece duas vezes.** A Liga guarda o histórico de endereço: quem se mudou tem uma linha antiga e uma nova. São 540 linhas para 500 clientes.
 2. **Nem todo pedido fechou.** Há pedidos em rascunho, que não entram na análise.
 
-> 📺 **Para revisar** (opcional). No canal da Liga (@TalkSudoers):
->
-> - [Jornada ED · Aula 17 — Data Lake vs DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ)
-> - [Jornada ED · Aula 08 — Zonas e Camada Medalhão](https://www.youtube.com/watch?v=U2IR65IFoRo)
-> - [Jornada ED · Aula 12 — Formatos de Arquivo (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA)
+<!-- videos:inicio -->
+## 🎬 Vídeos e artigos desta etapa
+
+- [Dados  De Petróleo Bruto a Respostas Claras e Valiosas](https://www.youtube.com/shorts/bsXnOU8YJAs) — corte rápido
+- [Aula 17 -  Data Lake vs  DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ)
+- [Aula 08 -  Zonas  e Camada Medalhão](https://www.youtube.com/watch?v=U2IR65IFoRo)
+- [Aula 12 - Formatos de Arquivos (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA)
+- [Capítulo 05 — A Indústria da Transformação: Do Petróleo ao SQL](https://medium.com/@aquino.vale/cap%C3%ADtulo-05-a-ind%C3%BAstria-da-transforma%C3%A7%C3%A3o-do-petr%C3%B3leo-ao-sql-fce91374c7b0) — artigo
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 
@@ -40,12 +44,12 @@ make conferir e=1
 ```text
 Conferindo a etapa 1 - As camadas: do dado bruto à análise
 
-  ✅ bronze_clientes: 340 linhas, conteudo igual a referencia
-  ✅ bronze_pedidos: 2.000 linhas, conteudo igual a referencia
-  ✅ bronze_itens: 4.908 linhas, conteudo igual a referencia
-  ✅ silver_clientes: 300 linhas, conteudo igual a referencia
-  ✅ silver_pedidos: 1.802 linhas, conteudo igual a referencia
-  ✅ silver_itens: 4.439 linhas, conteudo igual a referencia
+  ✅ bronze_clientes: 540 linhas, conteudo igual a referencia
+  ✅ bronze_pedidos: 5.000 linhas, conteudo igual a referencia
+  ✅ bronze_itens: 14.976 linhas, conteudo igual a referencia
+  ✅ silver_clientes: 500 linhas, conteudo igual a referencia
+  ✅ silver_pedidos: 4.553 linhas, conteudo igual a referencia
+  ✅ silver_itens: 13.612 linhas, conteudo igual a referencia
 
 ✅ Etapa 1 conferida.
 ```
@@ -54,13 +58,13 @@ A conferência compara a sua tabela com uma **referência** construída a partir
 
 ## 🧪 Experimente errar (recomendado)
 
-Na célula 1.2, veja que há clientes com duas linhas no bronze. Se o silver não deduplicar (ficar com as 340 linhas), a conferência aponta: `silver_clientes: 340 linhas, esperado 300`.
+Na célula 1.2, veja que há clientes com duas linhas no bronze. Se o silver não deduplicar (ficar com as 540 linhas), a conferência aponta: `silver_clientes: 540 linhas, esperado 500`.
 
 Desfaça (`Ctrl + Z` na célula), rode de novo e confira até voltar o ✅. A conferência não mexe no seu trabalho: pode repetir à vontade.
 
 ## ✍️ Sua vez
 
-Antes de rodar a célula de construir, **calcule de cabeça** quantas linhas o `silver_pedidos` deve ter: são 2.000 pedidos menos os que estão em rascunho. Confira o seu número com a célula `silver_pedidos.count()` depois.
+Antes de rodar a célula de construir, **calcule de cabeça** quantas linhas o `silver_pedidos` deve ter: são 5.000 pedidos menos os que estão em rascunho. Confira o seu número com a célula `silver_pedidos.count()` depois.
 
 ## 🆘 Se deu errado
 

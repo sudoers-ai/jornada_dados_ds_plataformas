@@ -23,7 +23,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
 from liga.base import R, V, F, C, LAGO, LAGO_REF, CATALOGO, CATALOGO_REF   # noqa: E402
-from liga.conferir import conferiu                                         # noqa: E402
+from liga.conferir import ETAPAS, conferiu                                 # noqa: E402
 
 
 def limpar():
@@ -50,6 +50,24 @@ def rodar(caminho, salvar):
 
 def main():
     salvar = "--salvar" in sys.argv
+    # --so-reprova (prova publica): so confere que cada etapa REPROVA com nada
+    # feito; nao roda os notebooks (nao revela a resposta pronta).
+    if "--so-reprova" in sys.argv:
+        print("Limpando o lago do aluno e a referencia...")
+        limpar()
+        erros = []
+        for e in ETAPAS:
+            if conferiu(e):
+                erros.append("etapa %d passou com NADA feito (devia reprovar)" % e)
+                print("  %s❌%s etapa %d passou sem nada feito" % (R, F, e))
+            else:
+                print("  %s✅%s etapa %d reprova com nada feito" % (V, F, e))
+        print()
+        if erros:
+            print("%s❌ Trilha com problema(s).%s" % (R, F))
+            return 1
+        print("%s✅ Trilha: todas as etapas reprovam com nada feito.%s" % (V, F))
+        return 0
     print("Limpando o lago do aluno e a referencia...")
     limpar()
     for caminho in sorted(glob.glob(os.path.join(RAIZ, "notebooks", "*.ipynb"))):

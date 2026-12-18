@@ -1,42 +1,79 @@
 # ==========================================================================
 # Liga Sudoers - Plataformas de Dados para Ciencia de Dados
 #
-#   jupyter   JupyterLab com PySpark (modo local): onde voce trabalha
+#   liga-dados  imagem SO de dados: entrega o MOMENTO congelado da Liga (500
+#               pessoas, 200 produtos, 5.000 pedidos) num volume e encerra. A
+#               extensao do curso (gerador/extensao_plataformas.py) le este
+#               universo e deriva, por cima, os arquivos crus, o historico de
+#               endereco e o lote do dia.
+#   jupyter     JupyterLab com PySpark (modo local): onde voce trabalha. O
+#               Spark roda dentro do container, sem cluster.
 #
-# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
-# O Spark roda dentro do container, sem cluster. A porta so fica visivel na
-# sua maquina (127.0.0.1).
+# As imagens vem da FAMILIA da Jornada, travadas em liga.versao. Nada sai para
+# a internet. A porta so fica visivel na sua maquina (127.0.0.1).
 # ==========================================================================
 name: jornada_dados_ds_plataformas
 
 services:
 
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
+    container_name: jornada_dados_ds_plataformas_dados
+    # popula o volume 'momento' com o conteudo da imagem e encerra
+    command: ["true"]
+    volumes:
+      - momento:/momento
+
   jupyter:
-    build: ./ferramentas
-    image: jornada_dados_ds_plataformas/jupyter
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA:-2027.1}
     container_name: jornada_dados_ds_plataformas_jupyter
+    hostname: jupyter
     # roda com o SEU usuario: os notebooks e as tabelas que voce salvar ficam seus
     user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: America/Sao_Paulo
       PYTHONPATH: /app
-      PORTA_JUPYTER: "${PORTA_JUPYTER:-9388}"
-      # o container roda com um uid sem entrada em /etc/passwd; o Spark/Hadoop
-      # precisa de um nome de usuario, senao a JVM falha no login
+      # HOME e user.home gravaveis: o JupyterLab e o gateway do Spark precisam
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
+      _JAVA_OPTIONS: -Duser.home=/tmp
       HADOOP_USER_NAME: liga
-      USER: liga
       SPARK_LOCAL_IP: 127.0.0.1
+      PORTA_JUPYTER: "${PORTA_JUPYTER:-9388}"
+      # o momento (universo da Liga) que a extensao do curso le
+      MOMENTO: ${MOMENTO:-v1-padrao-2026-09}
+      LIGA_MOMENTO_DIR: /momento
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9388}:8888"
     volumes:
       - ./:/app
+      # o Spark (JVM + Hadoop UGI) exige o UID em /etc/passwd; no runner e 1001,
+      # fora da imagem. ferramentas/.passwd e gerado pelo Makefile antes de subir.
+      - ./ferramentas/.passwd:/etc/passwd:ro
+      - momento:/momento:ro
     working_dir: /app
+    depends_on:
+      liga-dados:
+        condition: service_completed_successfully
+    command:
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --IdentityProvider.token=
+      - --ServerApp.password=
+      - --ServerApp.root_dir=/app
+      - --LabApp.default_url=/lab/tree/notebooks
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
       interval: 5s
       timeout: 5s
       retries: 60
     networks: [plataformas_net]
+
+volumes:
+  momento:
 
 networks:
   plataformas_net:
