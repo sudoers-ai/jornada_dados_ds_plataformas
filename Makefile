@@ -155,7 +155,14 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
 
 # -------------------------------------------------------- provas (publico/privado)
-testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+	@[ "$$CI" = "true" ] || [ "$$SIM" = "1" ] || { \
+	  echo ""; \
+	  echo "  Este teste apaga o seu trabalho: o seu lago (dados/lakehouse, dados/lakehouse_ref)"; \
+	  echo "  e o seu catálogo (catalogo/)."; \
+	  echo "  Para rodar mesmo assim: SIM=1 make testar-sem-solucao"; \
+	  echo ""; exit 1; }
+	@$(MAKE) --no-print-directory subir
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python tests/testar_trilha.py --so-reprova
 	@$(NO_JUPYTER) python tests/testar_cenarios.py
