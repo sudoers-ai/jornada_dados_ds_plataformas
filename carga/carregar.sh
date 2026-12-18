@@ -6,5 +6,5 @@ if [ "${1:-}" = "--limpar" ]; then
   rm -rf dados/lakehouse dados/lakehouse_ref dados/catalogo_ref catalogo chamados .cenarios.json
   echo "  lago e catalogo apagados."
 fi
-python -m gerador.gerar_dados
+python -m gerador.extensao_plataformas
 echo "  dados de origem prontos em dados/origem/ (bronze: os CSV crus)."
