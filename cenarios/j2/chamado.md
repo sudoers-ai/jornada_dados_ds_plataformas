@@ -15,3 +15,11 @@
 3. Confira: `make conferir c=j2`
 
 Lembre-se do que você revisou na etapa 6: CPF e e-mail são **sensíveis**.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Um pouco de governança](https://medium.com/@aquino.vale/um-pouco-de-governan%C3%A7a-dcceb5b874f2) — artigo
+<!-- videos:fim -->

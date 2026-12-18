@@ -15,11 +15,12 @@ Chegou o lote do dia: 200 pedidos bons e **12 com defeito plantado**. As **regra
 > 💡 No Spark 4 (modo ANSI), converter uma data inválida com `to_date` daria **erro** e derrubaria o job. A trilha usa `try_to_date`, que devolve **nulo** em vez de quebrar — e a regra barra o nulo como «data invalida». É o padrão para validar dado sujo em ANSI: converter com tolerância, depois barrar pelo resultado.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos desta etapa
+## 🎬 Vídeos e artigos desta etapa
 
 - [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
 - [Aula 01 - Qualidade em Dados](https://www.youtube.com/watch?v=FdxxQfWHMeQ)
 - [Aula 02 - Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE)
+- [Um pouco de governança](https://medium.com/@aquino.vale/um-pouco-de-governan%C3%A7a-dcceb5b874f2) — artigo
 <!-- videos:fim -->
 
 ## ▶️ Passo a passo
