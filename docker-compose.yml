@@ -21,6 +21,11 @@ services:
       TZ: America/Sao_Paulo
       PYTHONPATH: /app
       PORTA_JUPYTER: "${PORTA_JUPYTER:-9388}"
+      # o container roda com um uid sem entrada em /etc/passwd; o Spark/Hadoop
+      # precisa de um nome de usuario, senao a JVM falha no login
+      HADOOP_USER_NAME: liga
+      USER: liga
+      SPARK_LOCAL_IP: 127.0.0.1
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9388}:8888"
     volumes:

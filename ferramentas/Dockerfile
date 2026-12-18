@@ -20,8 +20,15 @@ RUN apt-get update \
 COPY requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
+# o aluno roda o container com o uid dele, que pode nao ter nome em /etc/passwd;
+# o entrypoint cria a entrada na subida (o Spark precisa de um nome de usuario)
+RUN chmod 666 /etc/passwd
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
 WORKDIR /app
 EXPOSE 8888
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", \
      "--IdentityProvider.token=", "--ServerApp.password=", \
      "--ServerApp.root_dir=/app", "--LabApp.default_url=/lab/tree/notebooks"]
