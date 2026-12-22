@@ -56,8 +56,8 @@ def conferir(aberto_em):
     else:
         r.append((True, "nenhum pedido com valor <= 0 passa"))
     if len(aceitos) != 8 or len(rejeitados) != 4:
-        r.append((False, "esperado 8 aprovados e 4 barrados; voce teve %d e %d (nao recuse os pedidos bons)"
-                  % (len(aceitos), len(rejeitados))))
+        r.append((False, "o número de aprovados e barrados ainda não está certo: você teve %d e %d "
+                  "(não recuse os pedidos bons)" % (len(aceitos), len(rejeitados))))
     else:
         r.append((True, "8 pedidos bons aprovados e 4 defeitos barrados"))
     return r
