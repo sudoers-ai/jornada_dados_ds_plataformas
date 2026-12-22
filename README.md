@@ -101,6 +101,12 @@ docs/          Windows, comandos, FAQ, glossário e a IA
 Os tokens de conhecimento, os prazos e a nota ficam na Jornada (o app). Este repositório só sabe da trilha
 e dos chamados.
 
+## 📺 Recursos complementares
+
+Vídeos e aulas do canal **@TalkSudoers** que apoiam esta trilha. São opcionais:
+cada etapa aponta os que casam com ela; abaixo ficam os cortes de apoio e o
+material para aprofundar.
+
 <!-- videos:inicio apoio -->
 ## 🎬 Cortes de apoio
 
