@@ -20,8 +20,7 @@ juntar, não depois.
 **Quero recomeçar uma etapa.** `make refazer e=N` apaga as tabelas daquela etapa. Para
 recomeçar os dados do zero: `make carregar args=--limpar`.
 
-**Travei de vez numa etapa.** `make gabarito e=N` constrói as tabelas a partir da resposta
-pronta e confere. Use para destravar e seguir.
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 **A porta 9388 está ocupada.** Abra o `.env`, troque `PORTA_JUPYTER` e rode `make subir`.
 

@@ -25,7 +25,6 @@ Todo `make` corresponde a comandos `docker` por baixo. Você não precisa decora
 |---|---|
 | `make conferir e=N` | confere a etapa N (1 a 6), item por item |
 | `make conferir` | confere todas as etapas |
-| `make gabarito e=N` | aplica a resposta pronta da etapa N |
 | `make refazer e=N` | apaga as tabelas da etapa N para refazer |
 | `make progresso` | o seu placar na trilha |
 

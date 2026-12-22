@@ -7,7 +7,7 @@ So para quem MANTEM o repositorio:
 
 Formato da fonte: blocos separados por linhas '=== md' e '=== code'. Uma
 celula de codigo com a unica linha '@construir N' vira a chamada que constroi
-as tabelas da etapa N a partir do gabarito (o mesmo que o make gabarito roda).
+as tabelas da etapa N a partir do gabarito.
 """
 import glob
 import os

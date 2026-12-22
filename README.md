@@ -54,8 +54,9 @@ notebook; ao fim de cada uma, `make conferir e=N`.
 | 5. [A IA descreve e classifica](trilha/05_ia_descreve_classifica/README.md) | `catalogo/dicionario.json` | toda coluna tem descrição e classificação |
 | 6. [A pessoa revisa](trilha/06_a_pessoa_revisa/README.md) | `catalogo/revisao.json` | o que a IA errou é corrigido, e o registro diz por quem |
 
-O seu placar: `make progresso`. Travou numa etapa? `make gabarito e=N` aplica a
-resposta pronta.
+O seu placar: `make progresso`.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## Os chamados do dia a dia
 
@@ -76,7 +77,6 @@ make dica c=j1         # travou? uma dica
 | `make subir` | sobe o JupyterLab e gera os dados |
 | `make status` | onde eu parei? |
 | `make conferir e=N` | confere a etapa N (1 a 6) |
-| `make gabarito e=N` | aplica a resposta pronta da etapa N |
 | `make refazer e=N` | apaga as tabelas da etapa N para refazer |
 | `make progresso` | o seu placar na trilha |
 | `make cenario / dica / conferir c= / cenarios` | os chamados do dia a dia |
@@ -91,8 +91,7 @@ A lista completa está em [docs/comandos.md](docs/comandos.md). Dúvidas no
 ```
 trilha/        os roteiros das 6 etapas
 notebooks/     os notebooks que você roda
-liga/          as ferramentas (spark, conferir, gabarito, progresso)
-gabarito/      a resposta pronta de cada etapa, em Spark
+liga/          as ferramentas (spark, conferir, progresso)
 cenarios/      os chamados do dia a dia
 dados/         origem (os CSV crus) e o seu lago em Parquet  (fora do git)
 catalogo/      o dicionário e a revisão                      (fora do git)
