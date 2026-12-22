@@ -37,7 +37,7 @@ cru.groupBy("cliente_id").count().filter("count > 1").show(5)
 ## 1.3 Construir bronze e silver
 
 A célula abaixo constrói as seis tabelas (bronze e silver) no seu lago,
-dados/lakehouse/. Depois de rodar,
+dados/lakehouse/. É o mesmo código que o make gabarito aplica. Depois de rodar,
 as tabelas ficam salvas em Parquet — uma pasta por tabela.
 === code
 @construir 1

@@ -143,6 +143,8 @@ conferir-docs:  ## (manutencao) confere links, comandos make e etapas da documen
 testar-docs:    ## (manutencao) sentinela da familia + links, comandos make e etapas da documentacao
 	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+	@python3 tests/test_aviso_gabarito.py
+	@python3 tests/test_arquivos_do_aluno.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
@@ -171,3 +173,8 @@ testar-com-solucao: subir ## (prova privada) a trilha passa e as solucoes dos ch
 	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(NO_JUPYTER) python tests/testar_trilha.py
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
+
+# atalho antigo, ainda citado em arquivos que o aluno ja tem: so avisa. Fica por ultimo.
+.PHONY: gabarito
+gabarito:
+	@echo "O gabarito não vem com o curso. Travou? Leia o Travou? do README."

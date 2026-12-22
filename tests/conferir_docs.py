@@ -105,6 +105,11 @@ for nb in sorted(arquivos(".ipynb")):
         erros.append("%s: tem %d celula(s) com saida. O aluno recebe limpo (make notebooks)" % (nb, len(rodadas)))
 
 # o gabarito da trilha fica so no repositorio privado de provas -----------
+# quem ja preencheu o notebook nao pode te-lo mudado (o git pull abortaria): a
+# linha antiga dele (e da fonte que o gera) continua tolerada, so ela e so ali
+_VELHA = "dados/lakehouse/. É o mesmo código que o make gabarit" "o aplica. Depois de rodar,"
+_ANTIGAS = {os.path.join("notebooks", "01_as_camadas.ipynb"): '    "%s\\n",\n' % _VELHA,
+            os.path.join("scripts", "notebooks", "01_as_camadas.txt"): _VELHA + "\n"}
 for _raiz, _pastas, _nomes in os.walk(RAIZ):
     _pastas[:] = [p for p in _pastas
                   if p not in {".git", "__pycache__", "saida", "chamados", "node_modules", ".ipynb_checkpoints"}]
@@ -115,11 +120,23 @@ for _raiz, _pastas, _nomes in os.walk(RAIZ):
             erros.append("%s: o gabarito fica so no repositorio privado de provas" % _rel)
         elif _n == "Makefile" or _n.endswith((".py", ".sh", ".md", ".txt", ".ipynb", ".yml", ".mk")):
             with open(os.path.join(_raiz, _n), encoding="utf-8", errors="replace") as _fh:
-                if re.search(r"make +gabarit[o]", _fh.read()):
+                if re.search(r"make +gabarit[o]", _fh.read().replace(_ANTIGAS.get(_rel, ""), "", 1)):
                     erros.append("%s: ainda oferece o atalho de gabarito" % _rel)
+# os arquivos que o aluno ja tem ainda citam o atalho antigo: o Makefile responde
+# com um aviso e nada mais. O bloco tem de ser exatamente este e o ultimo do
+# arquivo (nada entra na receita); qualquer outra regra de gabarito reprova.
+_AVISO = ('\n.PHONY: gabarito\ngabarito:\n'
+          '\t@echo "O gabarito não vem com o curso. Travou? Leia o Travou? do README."\n')
 with open(os.path.join(RAIZ, "Makefile"), encoding="utf-8") as _fh:
-    if re.search(r"^gabarit[o][\w-]*:", _fh.read(), re.M):
-        erros.append("Makefile: o alvo de gabarito voltou ao curso")
+    _regras = _fh.read()
+if not _regras.endswith(_AVISO):
+    erros.append("Makefile: falta o aviso do atalho antigo, sem nada a mais, no fim do arquivo")
+_regras = _regras.replace(_AVISO, "\n", 1)
+for _mk in sorted(f for f in os.listdir(RAIZ) if f.endswith(".mk")):
+    with open(os.path.join(RAIZ, _mk), encoding="utf-8") as _fh:
+        _regras += "\n" + _fh.read()
+if re.search(r"^(?!\t)[^#\n=]*gabarit[o][^\n=]*:", _regras, re.M):
+    erros.append("Makefile: o alvo de gabarito voltou ao curso")
 
 print("links: %d   comandos make: %d   roteiros: %d   notebooks: %d" % (n_links, n_make, n_etapas, n_nb))
 if erros:
