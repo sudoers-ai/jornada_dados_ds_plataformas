@@ -1,6 +1,7 @@
 # 🛰️ Liga Sudoers — Plataformas de Dados para Ciência de Dados
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «A semana de espera por uma tabela».** Você monta a plataforma que acaba com a espera: leva o dado cru à base de análise, barra o defeito e documenta cada coluna.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_plataformas) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**. Ambiente 100% Docker, autocontido: você não
 > instala nada na máquina além do Docker. O processamento é em **Apache Spark**
