@@ -89,6 +89,19 @@ def test_media_com_outro_arredondamento_passa_e_media_errada_reprova():
             assert (not _pendencias(3, "gold_base_cliente")) == passa, ticket
 
 
+def test_cliente_sem_pedido_e_media_em_texto_reprovam_sem_parar_a_conferencia():
+    texto = BASE.replace("ticket_medio double", "ticket_medio string")
+    with mundo():
+        _grava("gold_base_cliente", [(1, 2, 20.25, 10.12), (2, 1, 7.0, 7.0)], BASE)
+        ref = _referencia_de("gold_base_cliente", fora=["ticket_medio"])
+    for linhas, esquema in (([(1, 2, 20.25, 10.12), (2, 1, 7.0, 7.0), (3, 0, 0.0, 0.0)], BASE),
+                            ([(1, 2, 20.25, 10.12), (2, 0, 7.0, 7.0)], BASE),
+                            ([(1, 2, 20.25, "10,12"), (2, 1, 7.0, "7,00")], texto)):
+        with mundo(ref):
+            _grava("gold_base_cliente", linhas, esquema)
+            assert _pendencias(3, "gold_base_cliente"), linhas
+
+
 def test_decimal_e_data_a_meia_noite_valem_como_numero_e_data():
     assert cf._canonico(Decimal("2.50")) == cf._canonico(2.5)
     assert cf._canonico(datetime.datetime(2026, 1, 2)) == cf._canonico(datetime.date(2026, 1, 2))

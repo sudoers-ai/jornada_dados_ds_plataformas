@@ -115,9 +115,11 @@ def _classe(valor):
 def _medias_erradas(df):
     """Quantos clientes tem ticket_medio diferente de total_gasto / qtd_pedidos (1 centavo de folga)."""
     from pyspark.sql import functions as f
-    conta = f.col("total_gasto").cast("double") / f.col("qtd_pedidos").cast("double")
-    fora = f.abs(f.col("ticket_medio").cast("double") - conta) > CENTAVO + 1e-9
-    return df.filter(f.col("ticket_medio").isNull() | fora).count()
+    # try_: texto no lugar de numero e cliente sem pedido contam como erro, em vez de parar a conferencia
+    numero = lambda c: f.expr("try_cast(%s as double)" % c)                                    # noqa: E731
+    conta = f.try_divide(numero("total_gasto"), numero("qtd_pedidos"))
+    certo = f.abs(numero("ticket_medio") - conta) <= CENTAVO + 1e-9
+    return df.filter(~f.coalesce(certo, f.lit(False))).count()
 
 
 def _sua_vez(n):
@@ -143,7 +145,7 @@ def _compara_tabela(rel, tabela, n):
                  "o enunciado pede cliente_id como número inteiro e data_cadastro como data")
     fora = ref.get("fora_do_resumo", [])      # medias: conferidas a parte, por causa do arredondamento
     ac, digest = impressao(aluno, [c for c in ref["colunas"] if c not in fora])
-    medias = _medias_erradas(aluno) if "ticket_medio" in fora else 0
+    medias = _medias_erradas(aluno) if "ticket_medio" in fora and ac == rc else 0
     if medias:
         rel.erro("%s: ticket_medio não confere em %s cliente(s)" % (tabela, _fmt(medias)),
                  "é a média do valor dos pedidos de cada cliente, com 2 casas")
