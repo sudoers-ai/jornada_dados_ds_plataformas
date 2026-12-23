@@ -57,7 +57,7 @@ Na seção **✋ Sua vez**, monte o dicionário: uma entrada por coluna, com o t
 
 Para pensar: leia o que a IA respondeu e **marque as classificações que você acha erradas**. É o tema da etapa 6.
 
-O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida.
+O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## 🆘 Se deu errado
 

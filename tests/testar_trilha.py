@@ -8,7 +8,7 @@ Roda os notebooks da trilha, em ordem. Ferramenta de quem MANTEM o repositorio:
                                             (liga/gabarito.py, sobreposto por
                                             scripts/trilha_privada.sh)
     args=--gerar-referencia                 regrava liga/referencia.json (tambem
-                                            precisa da pasta privada sobreposta)
+                                            com scripts/trilha_privada.sh)
 
 Apaga o lago e o catalogo do aluno antes. Os notebooks originais NAO sao
 alterados. Falha se qualquer celula der erro ou se alguma conferencia nao fechar.
@@ -64,12 +64,7 @@ def so_reprova():
     return 0
 
 
-def com_solucao():
-    try:
-        from liga import gabarito
-    except ImportError:
-        print("%s❌ sem as respostas nao ha como rodar a trilha completa: use --so-reprova%s" % (R, F))
-        return 1
+def com_solucao(gabarito):
     for n in ETAPAS:
         if conferiu(n):
             print("%s❌ a etapa %d passa antes de a «Sua vez» ser preenchida%s" % (R, n, F))
@@ -88,9 +83,16 @@ def com_solucao():
 def main():
     if "--gerar-referencia" in sys.argv:
         return subprocess.call([sys.executable, os.path.join(RAIZ, "scripts", "gerar_referencia.py")])
+    gabarito = None
+    if "--so-reprova" not in sys.argv:
+        try:                    # antes de apagar qualquer coisa do aluno
+            from liga import gabarito
+        except ImportError:
+            print("%s❌ sem as respostas nao ha como rodar a trilha completa: use --so-reprova%s" % (R, F))
+            return 1
     print("Limpando o lago do aluno e a referencia...")
     limpar()
-    return so_reprova() if "--so-reprova" in sys.argv else com_solucao()
+    return so_reprova() if "--so-reprova" in sys.argv else com_solucao(gabarito)
 
 
 if __name__ == "__main__":

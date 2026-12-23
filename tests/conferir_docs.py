@@ -105,6 +105,13 @@ for nb in sorted(arquivos(".ipynb")):
         erros.append("%s: tem %d celula(s) com saida. O aluno recebe limpo (make notebooks)" % (nb, len(rodadas)))
 
 # o gabarito da trilha fica so no repositorio privado de provas -----------
+# a pasta gabarito/ existe so para os notebooks antigos do aluno: um aviso, sem resposta
+_dir = os.path.join(RAIZ, "gabarito")
+_sobra = sorted(set(os.listdir(_dir)) - {"__init__.py", "construir.py", "__pycache__"}) if os.path.isdir(_dir) else []
+if _sobra:
+    erros.append("gabarito/: so pode ter o aviso dos notebooks antigos, sobrou %s" % ", ".join(_sobra))
+if "pyspark" in open(os.path.join(_dir, "construir.py"), encoding="utf-8").read():
+    erros.append("gabarito/construir.py: e so o aviso dos notebooks antigos, sem codigo Spark")
 for _raiz, _pastas, _nomes in os.walk(RAIZ):
     _pastas[:] = [p for p in _pastas
                   if p not in {".git", "__pycache__", "saida", "chamados", "node_modules", ".ipynb_checkpoints"}]

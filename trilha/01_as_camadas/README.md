@@ -68,7 +68,7 @@ Na seção **✋ Sua vez**, monte o `silver_clientes`: uma linha por cliente (a 
 
 Para pensar: antes de rodar a 1.4, **calcule de cabeça** quantas linhas o `silver_pedidos` deve ter: são 5.000 pedidos menos os que estão em rascunho.
 
-O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida.
+O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## 🆘 Se deu errado
 

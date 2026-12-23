@@ -37,7 +37,10 @@ revisor = "equipe de dados"   # troque pelo seu nome
 A célula aplica as suas correções no dicionário e grava catalogo/revisao.json,
 com quem revisou e quando.
 === code
-if dic is not None and correcoes:
+desconhecidas = [c for c in correcoes if dic is not None and c not in dic["colunas"]]
+if desconhecidas:
+    print("Não existe coluna com o nome: %s. Use os nomes da lista acima; nada foi gravado." % ", ".join(desconhecidas))
+elif dic is not None and correcoes:
     anteriores = {}
     if os.path.isfile("catalogo/revisao.json"):
         antes = json.load(open("catalogo/revisao.json", encoding="utf-8"))
@@ -56,7 +59,7 @@ if dic is not None and correcoes:
     with open("catalogo/revisao.json", "w", encoding="utf-8") as fh:
         json.dump({"revisoes": list(anteriores.values())}, fh, ensure_ascii=False, indent=2)
     print(open("catalogo/revisao.json", encoding="utf-8").read())
-else:
+elif not desconhecidas:
     print("Falta a sua vez: preencha correcoes (depois da etapa 5) e rode de novo.")
 === md
 ## 6.2 Conferir

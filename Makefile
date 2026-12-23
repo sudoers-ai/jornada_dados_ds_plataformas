@@ -134,7 +134,7 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 notebooks:      ## (manutencao) gera os notebooks a partir de scripts/notebooks/*.txt
 	@$(PY) scripts/gerar_notebooks.py
 
-testar-trilha:  ## (manutencao) args=--so-reprova roda os notebooks como vem; com a pasta privada, confere tudo
+testar-trilha:  ## (manutencao) args=--so-reprova roda os notebooks como vem, sem preencher nada
 	@$(NO_JUPYTER) python tests/testar_trilha.py $(args)
 
 conferir-docs:  ## (manutencao) confere links, comandos make e etapas da documentacao
@@ -162,13 +162,17 @@ testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito
 	  echo ""; exit 1; }
 	@$(MAKE) --no-print-directory subir
 	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/testar_conferencia.py
 	@$(NO_JUPYTER) python tests/testar_trilha.py --so-reprova
 	@$(NO_JUPYTER) python tests/testar_cenarios.py
 	@$(MAKE) --no-print-directory testar-docs
 
-testar-com-solucao: subir ## (prova privada) a trilha passa e as solucoes dos chamados aprovam (SOLUCOES=<pasta>)
+tem-solucao:
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
+	@test -f "$(SOLUCOES)/trilha/liga/gabarito.py" || { echo "  Falta a solucao da trilha: $(SOLUCOES)/trilha/liga/gabarito.py"; exit 1; }
+
+testar-com-solucao: tem-solucao subir ## (prova privada) a trilha passa e as solucoes dos chamados aprovam (SOLUCOES=<pasta>)
 	@bash scripts/esperar.sh
 	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(NO_JUPYTER) python tests/testar_trilha.py
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes

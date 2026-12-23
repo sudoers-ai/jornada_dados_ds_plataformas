@@ -56,7 +56,7 @@ Depois do exemplo por canal, monte o `gold`: o faturamento e a quantidade de ite
 
 Para pensar: antes de rodar, **anote qual categoria você acha que fatura mais**. Depois confira na saída.
 
-O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida.
+O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## 🆘 Se deu errado
 

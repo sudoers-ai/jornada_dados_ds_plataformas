@@ -100,7 +100,10 @@
     "recencia_dias"
    ],
    "linhas": 495,
-   "sha256": "72dc0edf87bc04f3c14668408341b91b28e3cead04daeeb5302fbaca779397d2"
+   "sha256": "5211d5791c1a568dbe3cba28715a635247e149fd4172121a3aee59316ab16393",
+   "fora_do_resumo": [
+    "ticket_medio"
+   ]
   },
   "gold_lote_aprovado": {
    "colunas": [
@@ -140,5 +143,8 @@
  "revisao": [
   "ad7a3bd1fa34f28607255e8db20c79cde769337c64d2fce655c10fab6d631617",
   "a553d1f340a2d66f8ab7514048b52605b4bd0cd47f5ee99fdf9e81ce8069e1b8"
+ ],
+ "revisao_aceita": [
+  "23e469e3beb3d54019bcd6c011a033c22ebd0f35e0e149a1052bd12245522d05"
  ]
 }

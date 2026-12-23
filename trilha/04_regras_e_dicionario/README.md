@@ -60,7 +60,7 @@ Na seção **✋ Sua vez**, escreva a coluna `motivo`: as regras de qualidade, n
 
 Para pensar: olhe a célula 4.1 e **liste, no papel, os 12 defeitos** antes de rodar. Depois compare com a coluna `motivo` do `gold_lote_reprovado`.
 
-O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida.
+O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## 🆘 Se deu errado
 

@@ -56,7 +56,7 @@ Desfaça (`Ctrl + Z` na célula), rode de novo e confira até voltar o ✅. A co
 
 Na seção **✋ Sua vez**, leia cada classificação, escreva em `correcoes` as que a IA errou, com a classificação certa, e ponha o seu nome em `revisor`. São cerca de 10 minutos.
 
-O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida.
+O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## 🆘 Se deu errado
 

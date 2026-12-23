@@ -55,7 +55,7 @@ notebook; ao fim de cada uma, `make conferir e=N`.
 | 6. [A pessoa revisa](trilha/06_a_pessoa_revisa/README.md) | `catalogo/revisao.json` | o que a IA errou é corrigido, e o registro diz por quem |
 
 Em cada etapa o notebook tem uma célula **✋ Sua vez**: é a parte que você escreve, e sem
-ela a etapa não passa.
+ela a etapa não passa. Quem já tinha concluído uma etapa antes continua com ela concluída.
 
 O seu placar: `make progresso`.
 

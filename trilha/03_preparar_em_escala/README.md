@@ -57,7 +57,7 @@ Na seção **✋ Sua vez**, monte o DataFrame `base`: uma linha por cliente, com
 
 Para pensar: a base tem menos linhas do que a Liga tem de clientes. **Por que alguns ficaram de fora?**
 
-O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida.
+O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## 🆘 Se deu errado
 
