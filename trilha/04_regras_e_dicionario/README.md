@@ -64,8 +64,9 @@ Olhe a célula 4.1 e **liste, no papel, os 12 defeitos** antes de rodar a valida
 |---|---|
 | `... linhas, esperado ...` | Erro de contagem: reveja os filtros e as junções |
 | `a chave ... se repete` | Uma junção multiplicou linhas; agregue antes de juntar |
-| Travei de vez | `make gabarito e=4` aplica a resposta pronta |
 | Quero refazer do zero | `make refazer e=4` apaga as tabelas desta etapa |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=4` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 Mais casos no [FAQ](../../docs/faq.md).
 

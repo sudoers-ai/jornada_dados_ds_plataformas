@@ -4,11 +4,8 @@ A RESPOSTA pronta de cada etapa, em Apache Spark. Uma funcao por etapa, cada
 uma escrevendo no "lago" (um diretorio Parquet por tabela).
 
 E a unica fonte da verdade: os notebooks da trilha trazem o mesmo codigo (o
-make testar-trilha roda os notebooks e confere), o make gabarito roda estas
-funcoes no lago do aluno e a conferencia as roda num lago a parte (a
-referencia). Como tudo sai dos mesmos arquivos de origem, os numeros batem.
-
-    make gabarito e=3      roda construir_etapa(spark, LAGO, 3)
+make testar-trilha roda os notebooks e confere) e a conferencia as roda num lago
+a parte (a referencia). Como tudo sai dos mesmos arquivos de origem, os numeros batem.
 """
 import json
 import os

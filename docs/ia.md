@@ -16,8 +16,8 @@ funciona com uma **saída gravada e determinística**, e não com um modelo roda
 
 ## Como é
 
-A saída da IA fica em `gabarito/ia_respostas.json`: para cada coluna, uma descrição e uma
-classificação. A etapa 5 lê esse arquivo e escreve o `catalogo/dicionario.json`. O que você
+A saída da IA fica gravada no repositório: para cada coluna, uma descrição e uma
+classificação. A etapa 5 a lê e escreve o `catalogo/dicionario.json`. O que você
 exercita é o **fluxo**: a IA propõe, o dicionário fica junto da tabela, e — na etapa 6 —
 a pessoa revisa o que a IA errou.
 

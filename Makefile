@@ -38,7 +38,7 @@ PORTA_JUPYTER ?= 9388
 export PORTA_JUPYTER
 
 .PHONY: ajuda verificar instalar subir carregar status derruba limpar logs consertar diagnostico \
-        jupyter conferir progresso gabarito refazer rodar notebooks testar-trilha \
+        jupyter conferir progresso refazer rodar notebooks testar-trilha \
         conferir-docs testar-docs testar-sem-solucao testar-com-solucao \
         cenario dica cenarios testar-cenarios
 
@@ -110,10 +110,6 @@ progresso:   ## o seu placar: o que ja esta pronto na trilha
 	@bash scripts/esperar.sh
 	@$(PY) -m liga.progresso
 
-gabarito:    ## aplica a RESPOSTA pronta (make gabarito e=3; sem nada, todas)
-	@bash scripts/esperar.sh
-	@$(PY) -m liga.gabarito $(e)
-
 refazer:     ## apaga as tabelas de uma etapa para refazer (make refazer e=3)
 	@test -n "$(e)" || (echo "uso: make refazer e=<etapa>" && exit 1)
 	@$(PY) -m liga.refazer "$(e)"
@@ -147,6 +143,8 @@ conferir-docs:  ## (manutencao) confere links, comandos make e etapas da documen
 testar-docs:    ## (manutencao) sentinela da familia + links, comandos make e etapas da documentacao
 	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+	@python3 tests/test_aviso_gabarito.py
+	@python3 tests/test_arquivos_do_aluno.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
@@ -172,6 +170,11 @@ testar-com-solucao: subir ## (prova privada) a trilha passa e as solucoes dos ch
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) python tests/testar_trilha.py
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(NO_JUPYTER) python tests/testar_trilha.py
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
+
+# atalho antigo, ainda citado em arquivos que o aluno ja tem: so avisa. Fica por ultimo.
+.PHONY: gabarito
+gabarito:
+	@echo "O gabarito não vem com o curso. Travou? Leia o Travou? do README."

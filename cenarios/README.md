@@ -20,7 +20,7 @@ são de documentação e qualidade: trabalham sobre arquivos em `chamados/`, sem
 
 ## As regras
 
-* **Nenhum atalho resolve.** O `make gabarito` e o `make carregar` não fecham chamado.
+* **Nenhum atalho resolve.** O `make carregar` não fecha chamado.
 * **Só vale com o chamado aberto:** o `conferir` recebe a hora em que o chamado abriu.
 * **A conferência refaz a conta:** o `j1` lê a descrição e a classificação, o `j2` a lista
   de colunas, o `j3` roda a validação do aluno sobre o lote.
