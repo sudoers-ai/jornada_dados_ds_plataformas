@@ -13,7 +13,10 @@ responde perguntas (etapas 2 e 3).
 | bronze | os CSV crus, tudo texto, sem mexer | clientes 540, pedidos 5000, itens 14976 |
 | silver | tipado, uma versão por cliente, sem rascunho | clientes 500, pedidos 4553, itens 13612 |
 === code
-from liga import spark, ler, conferir
+from liga import spark, ler, gravar, conferir
+from pyspark.sql import functions as f
+from pyspark.sql.types import IntegerType
+from pyspark.sql.window import Window
 s = spark()
 === md
 ## 1.1 Olhando o dado cru
@@ -34,17 +37,63 @@ versão **mais recente** de cada cliente (a maior data_cadastro).
 from pyspark.sql import functions as f
 cru.groupBy("cliente_id").count().filter("count > 1").show(5)
 === md
-## 1.3 Construir bronze e silver
+## 1.3 O bronze: guardar como veio
 
-A célula abaixo constrói as seis tabelas (bronze e silver) no seu lago,
-dados/lakehouse/. É o mesmo código que o make gabarito aplica. Depois de rodar,
-as tabelas ficam salvas em Parquet — uma pasta por tabela.
+Os três arquivos viram três tabelas Parquet, no seu lago (dados/lakehouse/), tudo
+como texto e com a marca de quando foi ingerido.
 === code
-@construir 1
+HOJE = "2026-09-01"
+for nome in ("clientes", "pedidos", "itens"):
+    cru_df = (s.read.option("header", True).csv("dados/origem/%s.csv" % nome)
+              .withColumn("_ingestao", f.lit(HOJE)))
+    gravar(cru_df, "bronze_" + nome)
+    print("bronze_%s: %d linhas" % (nome, cru_df.count()))
 === md
-## 1.4 Conferir a etapa
+## 1.4 O silver dos pedidos e dos itens
 
-A conferência compara cada tabela sua com uma referência construída a partir dos
-mesmos arquivos de origem: a contagem exata e o conteúdo, linha a linha.
+Aqui cada coluna ganha o seu tipo, os pedidos em rascunho saem, e ficam só os
+itens dos pedidos que sobraram, cada um com o seu valor (quantidade x preço).
+=== code
+silver_pedidos = (ler("bronze_pedidos")
+    .withColumn("pedido_id", f.col("pedido_id").cast(IntegerType()))
+    .withColumn("cliente_id", f.col("cliente_id").cast(IntegerType()))
+    .withColumn("data_pedido", f.to_date("data_pedido"))
+    .filter(f.col("status") != "rascunho")
+    .select("pedido_id", "cliente_id", "data_pedido", "status", "canal"))
+gravar(silver_pedidos, "silver_pedidos")
+
+silver_itens = (ler("bronze_itens")
+    .withColumn("pedido_id", f.col("pedido_id").cast(IntegerType()))
+    .withColumn("quantidade", f.col("quantidade").cast(IntegerType()))
+    .withColumn("preco_unitario", f.col("preco_unitario").cast("double"))
+    .join(ler("silver_pedidos").select("pedido_id"), "pedido_id", "inner")
+    .withColumn("valor", f.round(f.col("quantidade") * f.col("preco_unitario"), 2))
+    .select("pedido_id", "produto", "categoria", "quantidade", "preco_unitario", "valor"))
+gravar(silver_itens, "silver_itens")
+print("silver_pedidos:", ler("silver_pedidos").count(), "| silver_itens:", ler("silver_itens").count())
+=== md
+## ✋ Sua vez (cerca de 15 minutos): o silver dos clientes
+
+Monte o DataFrame `silver_clientes` a partir de `ler("bronze_clientes")`:
+
+- **uma linha por `cliente_id`**: a de `data_cadastro` mais recente (uma função de janela,
+  como `row_number` sobre `Window.partitionBy`, resolve);
+- `cliente_id` como número inteiro e `data_cadastro` como data;
+- e-mail vazio ou nulo vira `"desconhecido"`;
+- colunas: `cliente_id, nome, cidade, uf, email, cpf, segmento, data_cadastro`.
+=== code
+# ✋ SUA VEZ: troque o None pelo DataFrame silver_clientes.
+silver_clientes = None
+=== code
+if silver_clientes is not None:
+    gravar(silver_clientes, "silver_clientes")
+    print("silver_clientes:", ler("silver_clientes").count(), "linhas")
+else:
+    print("Falta a sua vez: monte silver_clientes na célula acima e rode de novo.")
+=== md
+## 1.5 Conferir a etapa
+
+A conferência compara cada tabela sua com a referência da etapa: as colunas, a
+contagem exata e o conteúdo, linha a linha.
 === code
 conferir(1)

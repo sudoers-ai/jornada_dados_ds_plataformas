@@ -105,22 +105,23 @@ for nb in sorted(arquivos(".ipynb")):
         erros.append("%s: tem %d celula(s) com saida. O aluno recebe limpo (make notebooks)" % (nb, len(rodadas)))
 
 # o gabarito da trilha fica so no repositorio privado de provas -----------
-# quem ja preencheu o notebook nao pode te-lo mudado (o git pull abortaria): a
-# linha antiga dele (e da fonte que o gera) continua tolerada, so ela e so ali
-_VELHA = "dados/lakehouse/. É o mesmo código que o make gabarit" "o aplica. Depois de rodar,"
-_ANTIGAS = {os.path.join("notebooks", "01_as_camadas.ipynb"): '    "%s\\n",\n' % _VELHA,
-            os.path.join("scripts", "notebooks", "01_as_camadas.txt"): _VELHA + "\n"}
+# a pasta gabarito/ existe so para os notebooks antigos do aluno: um aviso, sem resposta
+_dir = os.path.join(RAIZ, "gabarito")
+_sobra = sorted(set(os.listdir(_dir)) - {"__init__.py", "construir.py", "__pycache__"}) if os.path.isdir(_dir) else []
+if _sobra:
+    erros.append("gabarito/: so pode ter o aviso dos notebooks antigos, sobrou %s" % ", ".join(_sobra))
+if "pyspark" in open(os.path.join(_dir, "construir.py"), encoding="utf-8").read():
+    erros.append("gabarito/construir.py: e so o aviso dos notebooks antigos, sem codigo Spark")
 for _raiz, _pastas, _nomes in os.walk(RAIZ):
     _pastas[:] = [p for p in _pastas
                   if p not in {".git", "__pycache__", "saida", "chamados", "node_modules", ".ipynb_checkpoints"}]
     for _n in _nomes:
         _rel = os.path.relpath(os.path.join(_raiz, _n), RAIZ)
-        # a pasta gabarito/ ainda e usada pelos notebooks e pela conferencia
-        if _rel.split(os.sep)[0] != "gabarito" and _n.startswith("gabarito"):
+        if _n.startswith("gabarito") or _rel == os.path.join("scripts", "gerar_referencia.py"):
             erros.append("%s: o gabarito fica so no repositorio privado de provas" % _rel)
         elif _n == "Makefile" or _n.endswith((".py", ".sh", ".md", ".txt", ".ipynb", ".yml", ".mk")):
             with open(os.path.join(_raiz, _n), encoding="utf-8", errors="replace") as _fh:
-                if re.search(r"make +gabarit[o]", _fh.read().replace(_ANTIGAS.get(_rel, ""), "", 1)):
+                if re.search(r"make +gabarit[o]", _fh.read()):
                     erros.append("%s: ainda oferece o atalho de gabarito" % _rel)
 # os arquivos que o aluno ja tem ainda citam o atalho antigo: o Makefile responde
 # com um aviso e nada mais. O bloco tem de ser exatamente este e o ultimo do

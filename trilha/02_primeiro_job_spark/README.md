@@ -10,7 +10,7 @@
 
 ## 🎯 Por que esta etapa existe
 
-Agora a primeira transformação de verdade: o **faturamento por categoria**, só dos pedidos concluídos. Você faz de dois jeitos — pela **API de DataFrame** e por **Spark SQL** — e prova que dão o mesmo resultado. É o coração do Spark: você descreve a transformação, e a avaliação preguiçosa (*lazy*) decide como executar; a forma de escrever não muda a resposta.
+Agora a primeira transformação de verdade: o **faturamento por categoria**, só dos pedidos concluídos. A aula mostra, num exemplo, que a **API de DataFrame** e o **Spark SQL** dão o mesmo resultado; o faturamento por categoria é você quem monta, do jeito que preferir. É o coração do Spark: você descreve a transformação, e a avaliação preguiçosa (*lazy*) decide como executar; a forma de escrever não muda a resposta.
 
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
@@ -24,7 +24,7 @@ Agora a primeira transformação de verdade: o **faturamento por categoria**, s�
 
 1. Abra **`02_primeiro_job_spark.ipynb`** no JupyterLab (http://localhost:9388), na pasta `notebooks`.
 2. Rode as células em ordem (`Shift + Enter`), **lendo o texto entre elas** — é ali que está a aula.
-3. A célula de **construir** salva as tabelas no seu lago (`dados/lakehouse/`). A última célula roda a conferência.
+3. Preencha a célula **✋ Sua vez**. A célula seguinte grava o resultado no seu lago e a última roda a conferência.
 
 ## ✅ A prova
 
@@ -42,17 +42,21 @@ Conferindo a etapa 2 - O primeiro job em Spark
 ✅ Etapa 2 conferida.
 ```
 
-A conferência compara a sua tabela com uma **referência** construída a partir dos mesmos arquivos de origem: a contagem exata e o conteúdo, linha a linha. Como os dados têm semente fixa, a referência é a mesma em qualquer máquina.
+A conferência compara a sua tabela com a **referência** da etapa: a contagem exata e o conteúdo, linha a linha. Como os dados têm semente fixa, a referência é a mesma em qualquer máquina.
 
 ## 🧪 Experimente errar (recomendado)
 
-Tire o filtro `status == "concluido"` da célula 2.1 e rode: o faturamento sobe (passa a contar cancelados), e a conferência aponta que o conteúdo não bate.
+Na sua célula, tire o filtro `status == "concluido"` e rode: o faturamento sobe (passa a contar cancelados), e a conferência aponta que o conteúdo não bate.
 
 Desfaça (`Ctrl + Z` na célula), rode de novo e confira até voltar o ✅. A conferência não mexe no seu trabalho: pode repetir à vontade.
 
 ## ✍️ Sua vez
 
-Na célula 2.2, antes de rodar, **anote qual categoria você acha que fatura mais**. Depois confira na saída. (Dica: olhe o preço médio de cada categoria.)
+Depois do exemplo por canal, monte o `gold`: o faturamento e a quantidade de itens **por categoria**, só dos pedidos concluídos. São cerca de 10 minutos.
+
+Para pensar: antes de rodar, **anote qual categoria você acha que fatura mais**. Depois confira na saída.
+
+O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## 🆘 Se deu errado
 
@@ -60,6 +64,7 @@ Na célula 2.2, antes de rodar, **anote qual categoria você acha que fatura mai
 |---|---|
 | `... linhas, esperado ...` | Erro de contagem: reveja os filtros e as junções |
 | `a chave ... se repete` | Uma junção multiplicou linhas; agregue antes de juntar |
+| `ainda nao existe` | A célula «Sua vez» ficou em branco: preencha e rode o notebook até o fim |
 | Quero refazer do zero | `make refazer e=2` apaga as tabelas desta etapa |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=2` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
@@ -70,7 +75,7 @@ Mais casos no [FAQ](../../docs/faq.md).
 
 * [ ] Rodei o notebook inteiro, sem erro
 * [ ] `make conferir e=2` termina com **✅ Etapa 2 conferida**
-* [ ] Respondi a **Sua vez**
+* [ ] Preenchi a célula **Sua vez**
 
 
 ---

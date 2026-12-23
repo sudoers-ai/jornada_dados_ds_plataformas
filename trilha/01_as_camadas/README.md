@@ -31,7 +31,7 @@ O dado cru traz duas armadilhas que voltam na trilha inteira:
 
 1. Abra **`01_as_camadas.ipynb`** no JupyterLab (http://localhost:9388), na pasta `notebooks`.
 2. Rode as células em ordem (`Shift + Enter`), **lendo o texto entre elas** — é ali que está a aula.
-3. A célula de **construir** salva as tabelas no seu lago (`dados/lakehouse/`). A última célula roda a conferência.
+3. Preencha a célula **✋ Sua vez**. A célula seguinte grava o resultado no seu lago e a última roda a conferência.
 
 ## ✅ A prova
 
@@ -54,7 +54,7 @@ Conferindo a etapa 1 - As camadas: do dado bruto à análise
 ✅ Etapa 1 conferida.
 ```
 
-A conferência compara a sua tabela com uma **referência** construída a partir dos mesmos arquivos de origem: a contagem exata e o conteúdo, linha a linha. Como os dados têm semente fixa, a referência é a mesma em qualquer máquina.
+A conferência compara a sua tabela com a **referência** da etapa: a contagem exata e o conteúdo, linha a linha. Como os dados têm semente fixa, a referência é a mesma em qualquer máquina.
 
 ## 🧪 Experimente errar (recomendado)
 
@@ -64,7 +64,11 @@ Desfaça (`Ctrl + Z` na célula), rode de novo e confira até voltar o ✅. A co
 
 ## ✍️ Sua vez
 
-Antes de rodar a célula de construir, **calcule de cabeça** quantas linhas o `silver_pedidos` deve ter: são 5.000 pedidos menos os que estão em rascunho. Confira o seu número com a célula `silver_pedidos.count()` depois.
+Na seção **✋ Sua vez**, monte o `silver_clientes`: uma linha por cliente (a versão mais recente), com os tipos certos e o e-mail vazio trocado por `desconhecido`. São cerca de 15 minutos.
+
+Para pensar: antes de rodar a 1.4, **calcule de cabeça** quantas linhas o `silver_pedidos` deve ter: são 5.000 pedidos menos os que estão em rascunho.
+
+O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## 🆘 Se deu errado
 
@@ -72,6 +76,7 @@ Antes de rodar a célula de construir, **calcule de cabeça** quantas linhas o `
 |---|---|
 | `... linhas, esperado ...` | Erro de contagem: reveja os filtros e as junções |
 | `a chave ... se repete` | Uma junção multiplicou linhas; agregue antes de juntar |
+| `ainda nao existe` | A célula «Sua vez» ficou em branco: preencha e rode o notebook até o fim |
 | Quero refazer do zero | `make refazer e=1` apaga as tabelas desta etapa |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=1` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
@@ -82,7 +87,7 @@ Mais casos no [FAQ](../../docs/faq.md).
 
 * [ ] Rodei o notebook inteiro, sem erro
 * [ ] `make conferir e=1` termina com **✅ Etapa 1 conferida**
-* [ ] Respondi a **Sua vez**
+* [ ] Preenchi a célula **Sua vez**
 
 
 ---

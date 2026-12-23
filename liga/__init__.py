@@ -2,7 +2,7 @@
 """
 Ferramentas da disciplina de Plataformas de Dados. Nos notebooks:
 
-    from liga import spark, ler, gravar, conferir, progresso
+    from liga import spark, ler, gravar, tem, conferir, progresso
 
     spark()                -> a sessao Spark da disciplina
     ler("silver_pedidos")  -> um DataFrame Spark com a sua tabela

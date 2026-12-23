@@ -8,30 +8,46 @@ cliente**: quantos pedidos fez, quanto gastou, o ticket médio e há quantos dia
 comprou pela última vez. Três técnicas aparecem: **junção**, **agregação** e
 **cache** (guardar na memória o resultado reaproveitado).
 === code
-from liga import spark, ler, conferir
+from liga import spark, ler, gravar, conferir
 from pyspark.sql import functions as f
 s = spark()
 === md
 ## 3.1 O grão: uma linha por cliente
 
 O erro clássico é juntar antes de agregar e multiplicar linhas. Primeiro somamos o
-valor de cada pedido; depois agregamos por cliente. A gold_base_cliente tem 495
-linhas: os clientes que já fecharam ao menos um pedido.
+valor de cada pedido; só depois agregamos por cliente.
 === code
 itens = ler("silver_itens")
 pedidos = ler("silver_pedidos").filter(f.col("status") == "concluido")
-valor_pedido = (itens.join(pedidos.select("pedido_id", "cliente_id"), "pedido_id")
-                .groupBy("pedido_id", "cliente_id")
+valor_pedido = (itens.join(pedidos.select("pedido_id", "cliente_id", "data_pedido"), "pedido_id")
+                .groupBy("pedido_id", "cliente_id", "data_pedido")
                 .agg(f.round(f.sum("valor"), 2).alias("valor_pedido"))
                 .cache())
 print("pedidos concluidos com valor:", valor_pedido.count())
 === md
-## 3.2 Construir e conferir
+## ✋ Sua vez (cerca de 15 minutos): a base de clientes
 
-A célula constrói a gold_base_cliente (junção com os clientes, recência em relação
-a 2026-09-01) e salva no lago. A conferência checa o grão (sem cliente repetido) e
-o conteúdo.
+A partir de `valor_pedido` e de `ler("silver_clientes")`, monte o DataFrame `base`,
+com **uma linha por cliente** que tem pedido concluído, e estas colunas:
+
+- `cliente_id, nome, cpf, email, uf, segmento`;
+- `qtd_pedidos`: quantos pedidos;
+- `total_gasto`: a soma de `valor_pedido`, com 2 casas;
+- `ticket_medio`: a média de `valor_pedido`, com 2 casas;
+- `primeiro_pedido`: a data do primeiro pedido;
+- `recencia_dias`: quantos dias entre o último pedido e `2026-09-01`.
 === code
-@construir 3
+# ✋ SUA VEZ: troque o None pelo DataFrame da base de clientes.
+base = None
+=== md
+## 3.2 Gravar e conferir
+
+A conferência checa o grão (sem cliente repetido) e o conteúdo.
+=== code
+if base is not None:
+    gravar(base, "gold_base_cliente")
+    ler("gold_base_cliente").orderBy("cliente_id").show(5)
+else:
+    print("Falta a sua vez: monte o DataFrame base na célula acima e rode de novo.")
 === code
 conferir(3)

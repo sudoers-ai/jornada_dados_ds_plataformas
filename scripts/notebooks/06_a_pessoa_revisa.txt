@@ -3,30 +3,68 @@
 
 > **Trilha:** 1 · 2 · 3 · 4 · 5 · **6** — roteiro em trilha/06_a_pessoa_revisa/README.md
 
-A IA erra. Nesta base ela marcou o **CPF** e o **e-mail** como "publico" — e são
-dados pessoais, que têm de ser **sensivel**. A revisão humana corrige, e o registro
-diz **por quem**. É o limite do uso de IA em metadados: ela propõe, a pessoa decide.
-=== code
-from liga import spark, ler, conferir
-import json
-s = spark()
-dic = json.load(open("catalogo/dicionario.json", encoding="utf-8"))
-for c in ("cpf", "email"):
-    print(c, "->", dic["colunas"][c]["classificacao"])
-=== md
-## 6.1 Corrigir e registrar
+A IA erra. Antes de o dicionário valer, uma pessoa lê cada classificação, corrige
+o que está errado, e o registro diz **por quem**. É o limite do uso de IA em
+metadados: ela propõe, a pessoa decide.
 
-A célula corrige as duas classificações para "sensivel" e grava
-catalogo/revisao.json com quem revisou e quando. Em uso real, você troca o nome
-"equipe de dados" pelo seu.
+- **publico:** pode circular sem cuidado especial.
+- **interno:** só para quem é da Liga.
+- **sensivel:** dado pessoal que exige proteção.
 === code
-@construir 6
+from liga import conferir
+import json
+import os
+dic = None
+if os.path.isfile("catalogo/dicionario.json"):
+    dic = json.load(open("catalogo/dicionario.json", encoding="utf-8"))
+    for coluna, r in dic["colunas"].items():
+        print("%-16s %-9s %s" % (coluna, r["classificacao"], r["descricao"]))
+else:
+    print("Falta o dicionário: faça a «Sua vez» da etapa 5.")
+=== md
+## ✋ Sua vez (cerca de 10 minutos): a revisão
+
+Leia a lista acima, coluna por coluna. Em `correcoes`, escreva só as colunas que a
+IA classificou errado, cada uma com a classificação certa. Em `revisor`, ponha o
+seu nome.
 === code
-print(open("catalogo/revisao.json", encoding="utf-8").read())
+# ✋ SUA VEZ: preencha as correções, no formato {"nome_da_coluna": "classificação certa"}.
+correcoes = {}
+revisor = "equipe de dados"   # troque pelo seu nome
+=== md
+## 6.1 Aplicar e registrar
+
+A célula aplica as suas correções no dicionário e grava catalogo/revisao.json,
+com quem revisou e quando.
+=== code
+desconhecidas = [c for c in correcoes if dic is not None and c not in dic["colunas"]]
+if desconhecidas:
+    print("Não existe coluna com o nome: %s. Use os nomes da lista acima; nada foi gravado." % ", ".join(desconhecidas))
+elif dic is not None and correcoes:
+    anteriores = {}
+    if os.path.isfile("catalogo/revisao.json"):
+        antes = json.load(open("catalogo/revisao.json", encoding="utf-8"))
+        anteriores = {r["coluna"]: r for r in antes.get("revisoes", [])}
+    for coluna, para in correcoes.items():
+        de = dic["colunas"][coluna]["classificacao"]
+        dic["colunas"][coluna]["classificacao"] = para
+        if de != para or coluna not in anteriores:
+            anteriores[coluna] = {"coluna": coluna, "de": de, "para": para,
+                                  "revisado_por": revisor, "data": "2026-09-01"}
+        else:
+            anteriores[coluna]["revisado_por"] = revisor
+    dic["revisado"] = True
+    with open("catalogo/dicionario.json", "w", encoding="utf-8") as fh:
+        json.dump(dic, fh, ensure_ascii=False, indent=2)
+    with open("catalogo/revisao.json", "w", encoding="utf-8") as fh:
+        json.dump({"revisoes": list(anteriores.values())}, fh, ensure_ascii=False, indent=2)
+    print(open("catalogo/revisao.json", encoding="utf-8").read())
+elif not desconhecidas:
+    print("Falta a sua vez: preencha correcoes (depois da etapa 5) e rode de novo.")
 === md
 ## 6.2 Conferir
 
-A conferência checa que CPF e e-mail estão como "sensivel" e que a revisão diz por
-quem. Com o ✅, a trilha termina — siga para os chamados (make cenarios).
+A conferência checa se as colunas que a IA errou foram corrigidas e se a revisão
+diz por quem. Com o ✅, a trilha termina: siga para os chamados (make cenarios).
 === code
 conferir(6)

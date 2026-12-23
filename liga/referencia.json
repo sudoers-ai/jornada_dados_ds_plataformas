@@ -1,0 +1,150 @@
+{
+ "tabelas": {
+  "bronze_clientes": {
+   "colunas": [
+    "cliente_id",
+    "nome",
+    "cidade",
+    "uf",
+    "email",
+    "cpf",
+    "segmento",
+    "data_cadastro",
+    "_ingestao"
+   ],
+   "linhas": 540,
+   "sha256": "52535e292bd66af1e4359d7bded05fa2bcc6fab8e2702fd4f2089cd74ee0f18b"
+  },
+  "bronze_pedidos": {
+   "colunas": [
+    "pedido_id",
+    "cliente_id",
+    "data_pedido",
+    "status",
+    "canal",
+    "_ingestao"
+   ],
+   "linhas": 5000,
+   "sha256": "4121a2c5f0384b9ef6c855f8de661b8bdafd2d81b2ded88657861ea2802c1c55"
+  },
+  "bronze_itens": {
+   "colunas": [
+    "pedido_id",
+    "produto",
+    "categoria",
+    "quantidade",
+    "preco_unitario",
+    "_ingestao"
+   ],
+   "linhas": 14976,
+   "sha256": "7f5bf28b6169c66754e0ebb6bab1eeee346fb6f204437a82c58ec9262df4e5c2"
+  },
+  "silver_clientes": {
+   "colunas": [
+    "cliente_id",
+    "nome",
+    "cidade",
+    "uf",
+    "email",
+    "cpf",
+    "segmento",
+    "data_cadastro"
+   ],
+   "linhas": 500,
+   "sha256": "b4e39afd1f9b72dbc4c2d9ce3e09361cdf451a7a87dd900b58553d2de31080cc"
+  },
+  "silver_pedidos": {
+   "colunas": [
+    "pedido_id",
+    "cliente_id",
+    "data_pedido",
+    "status",
+    "canal"
+   ],
+   "linhas": 4553,
+   "sha256": "175e6623dd9d49013108e1720be3f7a60823aec8d9fb46bac63c23991b1f3d8b"
+  },
+  "silver_itens": {
+   "colunas": [
+    "pedido_id",
+    "produto",
+    "categoria",
+    "quantidade",
+    "preco_unitario",
+    "valor"
+   ],
+   "linhas": 13612,
+   "sha256": "6d5faf2a8e55a23861383cdb3d1d01030b67f7961ca3aabe661528a868cfc209"
+  },
+  "gold_vendas_categoria": {
+   "colunas": [
+    "categoria",
+    "qtd_itens",
+    "faturamento"
+   ],
+   "linhas": 12,
+   "sha256": "a099f47847616ce799570ac3c446276952502fc6755d62f7cf50a61ac6dbe222"
+  },
+  "gold_base_cliente": {
+   "colunas": [
+    "cliente_id",
+    "nome",
+    "cpf",
+    "email",
+    "uf",
+    "segmento",
+    "qtd_pedidos",
+    "total_gasto",
+    "ticket_medio",
+    "primeiro_pedido",
+    "recencia_dias"
+   ],
+   "linhas": 495,
+   "sha256": "5211d5791c1a568dbe3cba28715a635247e149fd4172121a3aee59316ab16393",
+   "fora_do_resumo": [
+    "ticket_medio"
+   ]
+  },
+  "gold_lote_aprovado": {
+   "colunas": [
+    "pedido_id",
+    "cliente_id",
+    "data_pedido",
+    "status",
+    "canal",
+    "valor"
+   ],
+   "linhas": 200,
+   "sha256": "777b9fc461d3d6b73788865ebaa38a7f21731ac769d24fe5829707e0d15eaa89"
+  },
+  "gold_lote_reprovado": {
+   "colunas": [
+    "pedido_id",
+    "cliente_id",
+    "motivo"
+   ],
+   "linhas": 12,
+   "sha256": "317b3edc7ce529558863f950e31fcf8e07e26e1ce6189daadaaaf97614d6ca34"
+  }
+ },
+ "colunas_dicionario": [
+  "cliente_id",
+  "nome",
+  "cpf",
+  "email",
+  "uf",
+  "segmento",
+  "qtd_pedidos",
+  "total_gasto",
+  "ticket_medio",
+  "primeiro_pedido",
+  "recencia_dias"
+ ],
+ "revisao": [
+  "ad7a3bd1fa34f28607255e8db20c79cde769337c64d2fce655c10fab6d631617",
+  "a553d1f340a2d66f8ab7514048b52605b4bd0cd47f5ee99fdf9e81ce8069e1b8"
+ ],
+ "revisao_aceita": [
+  "23e469e3beb3d54019bcd6c011a033c22ebd0f35e0e149a1052bd12245522d05"
+ ]
+}

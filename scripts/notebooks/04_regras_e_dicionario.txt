@@ -8,7 +8,7 @@ defeito plantado. As **regras de qualidade** barram o que está errado antes de
 entrar na plataforma: cliente inexistente, valor não positivo, status ou canal
 fora do domínio, data inválida, valor absurdo.
 === code
-from liga import spark, ler, conferir
+from liga import spark, ler, gravar, tem, conferir
 from pyspark.sql import functions as f
 s = spark()
 === md
@@ -20,13 +20,52 @@ lote = s.read.option("header", True).csv("dados/lote/pedidos_novos.csv")
 print("linhas no lote:", lote.count())
 lote.orderBy(f.col("pedido_id").desc()).show(12, truncate=False)
 === md
-## 4.2 Aplicar as regras e conferir
+## 4.2 Ler o lote com tipo
 
-A célula constrói gold_lote_aprovado (os 200 bons) e gold_lote_reprovado (os 12
-defeitos, cada um com o motivo). A conferência checa as contagens e se os 12
-defeitos plantados foram todos barrados.
+Antes das regras, cada coluna ganha o seu tipo. A data passa por `try_to_date`,
+que devolve nulo no lugar de quebrar o job quando a data não existe. A lista
+`ids` traz os clientes que a plataforma conhece.
 === code
-@construir 4
+lote = (s.read.option("header", True).csv("dados/lote/pedidos_novos.csv")
+        .withColumn("pedido_id", f.col("pedido_id").cast("int"))
+        .withColumn("cliente_id", f.col("cliente_id").cast("int"))
+        .withColumn("valor", f.col("valor").cast("double"))
+        .withColumn("data_valida", f.try_to_date("data_pedido")))
+if tem("silver_clientes"):
+    ids = [r.cliente_id for r in ler("silver_clientes").select("cliente_id").distinct().collect()]
+else:
+    ids = []
+    print("Falta a tabela silver_clientes: faça a «Sua vez» da etapa 1.")
+=== md
+## ✋ Sua vez (cerca de 15 minutos): as regras de qualidade
+
+Monte a coluna `motivo` com `f.when(...)` encadeado: um pedido com defeito recebe o
+texto do motivo (exatamente como abaixo, sem acento) e um pedido bom fica nulo.
+
+| motivo | quando |
+|---|---|
+| `cliente inexistente` | `cliente_id` não está em `ids` |
+| `valor nao positivo` | `valor` vazio, zero ou negativo |
+| `valor absurdo (outlier)` | `valor` a partir de 1.000.000 |
+| `status fora do dominio` | `status` vazio ou diferente de `concluido` e `cancelado` |
+| `canal fora do dominio` | `canal` vazio ou diferente de `site`, `app` e `loja` |
+| `data invalida` | `data_valida` vazia ou anterior a 2026-01-01 |
 === code
-ler("gold_lote_reprovado").orderBy("pedido_id").show(truncate=False)
+# ✋ SUA VEZ: troque o None pela coluna motivo.
+motivo = None
+=== md
+## 4.3 Separar, gravar e conferir
+
+Com o motivo, o lote vira duas tabelas: a dos pedidos aprovados e a dos
+reprovados, cada um com o porquê.
+=== code
+if motivo is not None:
+    marcado = lote.withColumn("motivo", motivo)
+    gravar(marcado.filter(f.col("motivo").isNull()).drop("motivo", "data_valida"), "gold_lote_aprovado")
+    gravar(marcado.filter(f.col("motivo").isNotNull()).select("pedido_id", "cliente_id", "motivo"),
+           "gold_lote_reprovado")
+    ler("gold_lote_reprovado").orderBy("pedido_id").show(truncate=False)
+else:
+    print("Falta a sua vez: monte a coluna motivo na célula acima e rode de novo.")
+=== code
 conferir(4)

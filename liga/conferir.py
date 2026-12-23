@@ -6,18 +6,23 @@ A prova de cada etapa: compara o que VOCE construiu com uma referencia.
     conferir(3)              (no notebook)
     make conferir            (todas)
 
-A conferencia constroi a referencia a partir dos MESMOS arquivos de origem,
-num lago a parte (dados/lakehouse_ref/), e compara a sua tabela com ela: a
-contagem exata e o conteudo, linha a linha. Como os dados tem semente fixa, a
-referencia e sempre a mesma - em qualquer maquina. A sua tabela nunca e
-alterada: a conferencia so le.
+A conferencia compara a sua tabela com a impressao digital da referencia
+(liga/referencia.json): as colunas, a contagem exata e um resumo (sha256) do
+conteudo, linha a linha. Como os dados tem semente fixa, a referencia e sempre a
+mesma, em qualquer maquina. A sua tabela nunca e alterada: a conferencia so le.
+
+Enquanto a «Sua vez» do notebook esta em branco, a tabela da etapa nao existe e
+a etapa reprova.
 """
+import datetime
+import hashlib
 import json
 import os
 import sys
+import unicodedata
+from decimal import Decimal
 
-from liga.base import (A, C, F, N, R, V, CATALOGO, CATALOGO_REF, LAGO, LAGO_REF,
-                       spark, tem, ler, caminho)
+from liga.base import A, C, F, N, R, V, CATALOGO, LAGO, RAIZ, tem, ler
 
 CLASSES = {"publico", "interno", "sensivel"}
 
@@ -34,7 +39,14 @@ ETAPAS = {
 GRAO = {"silver_clientes": ["cliente_id"], "gold_base_cliente": ["cliente_id"],
         "gold_lote_reprovado": ["pedido_id"]}
 
-_REF_ATE = -1
+NOTEBOOK = {1: "01_as_camadas", 2: "02_primeiro_job_spark", 3: "03_preparar_em_escala",
+            4: "04_regras_e_dicionario", 5: "05_ia_descreve_classifica", 6: "06_a_pessoa_revisa"}
+REFERENCIA = os.path.join(RAIZ, "liga", "referencia.json")
+IA = os.path.join(RAIZ, "liga", "ia_respostas.json")
+
+# os tipos que o enunciado da etapa 1 pede
+TIPOS = {"silver_clientes": {"cliente_id": ("int", "bigint"), "data_cadastro": ("date",)}}
+CENTAVO = 0.01
 
 
 def _fmt(n):
@@ -55,33 +67,91 @@ class _Rel:
             self.linhas.append("       %s" % d)
 
 
-def _referencia_ate(n):
-    """Constroi (uma vez) a referencia das etapas 1..n num lago a parte."""
-    global _REF_ATE
-    from gabarito import construir
-    if _REF_ATE < n:
-        construir.construir_ate(spark(), LAGO_REF, n)
-        _REF_ATE = n
+def referencia():
+    with open(REFERENCIA, encoding="utf-8") as fh:
+        return json.load(fh)
 
 
-def _compara_tabela(rel, tabela):
+def _canonico(v):
+    """Um valor como texto, igual para 2 e 2.0 e para a data e o texto dela."""
+    if v is None:
+        return "\x00"
+    if isinstance(v, bool):
+        return str(v)
+    if isinstance(v, (int, float, Decimal)):
+        texto = ("%.6f" % v).rstrip("0").rstrip(".")
+        return "0" if texto == "-0" else texto
+    if isinstance(v, datetime.datetime) and v.time() == datetime.time(0):
+        return v.date().isoformat()
+    return str(v)
+
+
+def _coluna(df, nome):
+    """A coluna pronta para o resumo: data e hora a meia-noite vale como data."""
+    from pyspark.sql import functions as f
+    c = f.col(nome)
+    if dict(df.dtypes)[nome].startswith("timestamp"):
+        return f.when(c == f.date_trunc("day", c), f.date_format(c, "yyyy-MM-dd")).otherwise(c.cast("string")).alias(nome)
+    return c
+
+
+def impressao(df, colunas):
+    """(linhas, resumo) do conteudo de df nas colunas pedidas, sem depender da ordem."""
+    escolhidas = [_coluna(df, c) for c in colunas]
+    linhas = sorted("\x1f".join(_canonico(v) for v in r) for r in df.select(*escolhidas).collect())
+    return len(linhas), hashlib.sha256("\x1e".join(linhas).encode("utf-8")).hexdigest()
+
+
+def resumo(coluna, classe):
+    return hashlib.sha256(("%s=%s" % (coluna, classe)).encode("utf-8")).hexdigest()
+
+
+def _classe(valor):
+    """A classificacao sem acento e em minusculas: «sensível» vale como «sensivel»."""
+    texto = unicodedata.normalize("NFKD", str(valor or "")).encode("ascii", "ignore").decode("ascii")
+    return texto.strip().lower()
+
+
+def _medias_erradas(df):
+    """Quantos clientes tem ticket_medio diferente de total_gasto / qtd_pedidos (1 centavo de folga)."""
+    from pyspark.sql import functions as f
+    # try_: texto no lugar de numero e cliente sem pedido contam como erro, em vez de parar a conferencia
+    numero = lambda c: f.expr("try_cast(%s as double)" % c)                                    # noqa: E731
+    conta = f.try_divide(numero("total_gasto"), numero("qtd_pedidos"))
+    certo = f.abs(numero("ticket_medio") - conta) <= CENTAVO + 1e-9
+    return df.filter(~f.coalesce(certo, f.lit(False))).count()
+
+
+def _sua_vez(n):
+    return "abra notebooks/%s.ipynb, preencha a célula «Sua vez» e rode o notebook até o fim" % NOTEBOOK[n]
+
+
+def _compara_tabela(rel, tabela, n):
     if not tem(tabela, LAGO):
-        rel.erro("%s ainda nao existe" % tabela,
-                 "ela e construida na etapa que voce esta conferindo (rode o notebook e salve as tabelas)")
+        rel.erro("%s ainda nao existe" % tabela, _sua_vez(n))
         return
-    ref = ler(tabela, LAGO_REF)
+    ref = referencia()["tabelas"][tabela]
     aluno = ler(tabela, LAGO)
-    rc, ac = ref.count(), aluno.count()
-    faltam = [c for c in ref.columns if c not in aluno.columns]
+    rc = ref["linhas"]
+    faltam = [c for c in ref["colunas"] if c not in aluno.columns]
     if faltam:
         rel.erro("%s: faltam colunas: %s" % (tabela, ", ".join(faltam)),
-                 "a referencia tem: %s" % ", ".join(ref.columns))
+                 "a tabela precisa ter: %s" % ", ".join(ref["colunas"]))
         return
+    tipos = dict(aluno.dtypes)
+    trocados = ["%s (%s)" % (c, tipos[c]) for c, aceitos in TIPOS.get(tabela, {}).items() if tipos[c] not in aceitos]
+    if trocados:
+        rel.erro("%s: coluna com o tipo errado: %s" % (tabela, ", ".join(trocados)),
+                 "o enunciado pede cliente_id como número inteiro e data_cadastro como data")
+    fora = ref.get("fora_do_resumo", [])      # medias: conferidas a parte, por causa do arredondamento
+    ac, digest = impressao(aluno, [c for c in ref["colunas"] if c not in fora])
+    medias = _medias_erradas(aluno) if "ticket_medio" in fora and ac == rc else 0
+    if medias:
+        rel.erro("%s: ticket_medio não confere em %s cliente(s)" % (tabela, _fmt(medias)),
+                 "é a média do valor dos pedidos de cada cliente, com 2 casas")
     if ac != rc:
         rel.erro("%s: %s linhas, esperado %s" % (tabela, _fmt(ac), _fmt(rc)),
                  "confira os filtros e as juncoes: uma linha a mais ou a menos muda a conta")
-    a = aluno.select(ref.columns)
-    dif = a.exceptAll(ref).count() + ref.exceptAll(a).count()
     if tabela in GRAO:
         chave = GRAO[tabela]
         distintos = aluno.select(*chave).distinct().count()
@@ -90,12 +160,11 @@ def _compara_tabela(rel, tabela):
                      % (tabela, ", ".join(chave), _fmt(ac), _fmt(distintos)),
                      "uma juncao multiplicou linhas; agregue antes de juntar")
             return
-    if ac == rc and dif == 0:
+    if ac == rc and digest == ref["sha256"]:
         rel.ok("%s: %s linhas, conteudo igual a referencia" % (tabela, _fmt(ac)))
     elif ac == rc:
-        rel.erro("%s: a contagem bate (%s), mas %s linha(s) diferem da referencia"
-                 % (tabela, _fmt(ac), _fmt(dif)),
-                 "os valores de alguma coluna nao batem; reveja a regra de cada uma no roteiro")
+        rel.erro("%s: a contagem bate (%s), mas o conteudo difere da referencia" % (tabela, _fmt(ac)),
+                 "os valores de alguma coluna nao batem; reveja a regra de cada uma no notebook")
 
 
 def _le_json(cat, nome):
@@ -106,51 +175,113 @@ def _le_json(cat, nome):
         return json.load(fh)
 
 
-def _confere_dicionario(rel):
-    ref = _le_json(CATALOGO_REF, "dicionario.json")
+def _ia():
+    with open(IA, encoding="utf-8") as fh:
+        return json.load(fh)["colunas"]
+
+
+def _colunas_do_dicionario(rel):
+    """As entradas do dicionario do aluno, ou None (com o motivo no relatorio)."""
     dic = _le_json(CATALOGO, "dicionario.json")
-    if dic is None:
-        rel.erro("catalogo/dicionario.json ainda nao existe",
-                 "ele e gerado na etapa 5 (a IA descreve e classifica cada coluna)")
+    colunas = dic.get("colunas") if isinstance(dic, dict) else None
+    if not isinstance(colunas, dict):
+        rel.erro("catalogo/dicionario.json nao tem o dicionario de colunas", _sua_vez(5))
+        return None
+    soltas = sorted(c for c, e in colunas.items() if not isinstance(e, dict))
+    if soltas:
+        rel.erro("a entrada de %s precisa ser um dicionario com tipo, descricao e classificacao"
+                 % ", ".join(soltas), _sua_vez(5))
+        return None
+    return colunas
+
+
+def _confere_dicionario(rel):
+    if _le_json(CATALOGO, "dicionario.json") is None:
+        rel.erro("catalogo/dicionario.json ainda nao existe", _sua_vez(5))
         return
-    colunas = (dic or {}).get("colunas", {})
-    esperadas = list(ref["colunas"])
+    colunas = _colunas_do_dicionario(rel)
+    if colunas is None:
+        return
+    esperadas = referencia()["colunas_dicionario"]
     faltam = [c for c in esperadas if c not in colunas]
     if faltam:
         rel.erro("faltam colunas no dicionario: %s" % ", ".join(faltam),
                  "toda coluna de gold_base_cliente precisa de entrada")
         return
-    sem_desc = [c for c in esperadas if not (colunas[c].get("descricao") or "").strip()]
-    sem_classe = [c for c in esperadas if colunas[c].get("classificacao") not in CLASSES]
+    sobram = sorted(c for c in colunas if c not in esperadas)
+    if sobram:
+        rel.erro("o dicionario tem coluna que a tabela nao tem: %s" % ", ".join(sobram),
+                 "use os nomes das colunas de gold_base_cliente")
+        return
+    if not tem("gold_base_cliente", LAGO):
+        rel.erro("gold_base_cliente ainda nao existe", "o tipo de cada coluna vem dela: faça a etapa 3")
+        return
+    tipos = dict(ler("gold_base_cliente", LAGO).dtypes)
+    ia = _ia()
+    aceitas = set(referencia()["revisao"]) | set(referencia()["revisao_aceita"])
+    sem_desc = [c for c in esperadas if not str(colunas[c].get("descricao") or "").strip()]
+    sem_classe = [c for c in esperadas if _classe(colunas[c].get("classificacao")) not in CLASSES]
+    tipo_errado = [c for c in esperadas if str(colunas[c].get("tipo") or "").strip().lower() != tipos.get(c)]
+    outra_desc = [c for c in esperadas if c not in sem_desc
+                  and str(colunas[c]["descricao"]).strip() != ia[c]["descricao"]]
+    outra_classe = [c for c in esperadas if c not in sem_classe
+                    and _classe(colunas[c]["classificacao"]) != ia[c]["classificacao"]
+                    and resumo(c, _classe(colunas[c]["classificacao"])) not in aceitas]
     if sem_desc:
         rel.erro("sem descricao: %s" % ", ".join(sem_desc))
     if sem_classe:
         rel.erro("sem classificacao valida (publico/interno/sensivel): %s" % ", ".join(sem_classe))
-    if not sem_desc and not sem_classe:
-        rel.ok("as %d colunas tem descricao e classificacao" % len(esperadas))
+    if tipo_errado:
+        rel.erro("o tipo nao e o da tabela em: %s" % ", ".join(tipo_errado),
+                 "o tipo de cada coluna esta em base.dtypes")
+    if outra_desc:
+        rel.erro("a descricao nao e a que a IA deu em: %s" % ", ".join(outra_desc),
+                 "o dicionario junta o tipo da tabela com o que a IA respondeu")
+    if outra_classe:
+        rel.erro("a classificacao nao confere em: %s" % ", ".join(outra_classe),
+                 "rode de novo o notebook 5 e, depois, o 6 com as suas correcoes")
+    if not rel.pend:
+        rel.ok("as %d colunas tem tipo, descricao e classificacao" % len(esperadas))
 
 
 def _confere_revisao(rel):
-    dic = _le_json(CATALOGO, "dicionario.json")
     rev = _le_json(CATALOGO, "revisao.json")
-    from gabarito.construir import CORRECOES
-    if dic is None:
+    if _le_json(CATALOGO, "dicionario.json") is None:
         rel.erro("catalogo/dicionario.json nao existe (faca a etapa 5 antes)")
         return
-    colunas = dic.get("colunas", {})
-    erradas = [c for c, esperado in CORRECOES.items()
-               if colunas.get(c, {}).get("classificacao") != esperado]
-    if erradas:
-        rel.erro("ainda classificada errado: %s (o certo e 'sensivel')" % ", ".join(erradas),
-                 "a IA marcou dado pessoal como publico; a revisao corrige para sensivel")
-    else:
-        rel.ok("as colunas que a IA errou (%s) estao como 'sensivel'" % ", ".join(CORRECOES))
+    colunas = _colunas_do_dicionario(rel)
+    if colunas is None:
+        return
+    ia = _ia()
+    obrigatorias = set(referencia()["revisao"])
+    aceitas = set(referencia()["revisao_aceita"])
+    achadas, mudadas = {}, []
+    for col in referencia()["colunas_dicionario"]:
+        classe = _classe(colunas.get(col, {}).get("classificacao"))
+        marca = resumo(col, classe)
+        if marca in obrigatorias:
+            achadas[col] = marca
+        elif classe != ia[col]["classificacao"] and marca not in aceitas:
+            mudadas.append(col)
+    if mudadas:
+        rel.erro("a classificacao nao confere em: %s" % ", ".join(mudadas),
+                 "corrija so o que a IA errou; para desfazer, rode o notebook 5 de novo e depois o 6")
+    faltam = len(obrigatorias) - len(set(achadas.values()))
+    if faltam:
+        rel.erro("ainda ha %d coluna(s) com a classificacao errada" % faltam,
+                 "compare cada classificacao com o que a coluna guarda: dado pessoal nao e publico",
+                 _sua_vez(6))
+    if rel.pend:
+        return
+    rel.ok("as colunas que a IA errou (%s) foram corrigidas" % ", ".join(sorted(achadas)))
     if rev is None:
         rel.erro("catalogo/revisao.json nao existe",
-                 "a revisao precisa registrar POR QUEM cada correcao foi feita")
+                 "a revisao precisa registrar POR QUEM cada correcao foi feita", _sua_vez(6))
         return
-    por = {r.get("coluna"): (r.get("revisado_por") or "").strip().lower() for r in rev.get("revisoes", [])}
-    sem_autor = [c for c in CORRECOES if por.get(c) in (None, "", "ia")]
+    lista = rev.get("revisoes") if isinstance(rev, dict) else None
+    por = {r.get("coluna"): str(r.get("revisado_por") or "").strip().lower()
+           for r in (lista if isinstance(lista, list) else []) if isinstance(r, dict)}
+    sem_autor = [c for c in sorted(achadas) if por.get(c) in (None, "", "ia")]
     if sem_autor:
         rel.erro("a revisao nao diz quem corrigiu: %s" % ", ".join(sem_autor),
                  "cada correcao tem um 'revisado_por' (uma pessoa, nao a IA)")
@@ -161,7 +292,6 @@ def _confere_revisao(rel):
 def examinar(n):
     """Confere a etapa n e devolve (linhas do relatorio, pendencias)."""
     rel = _Rel()
-    _referencia_ate(n)
     nome, tabelas = ETAPAS[n]
     if n == 5:
         _confere_dicionario(rel)
@@ -169,7 +299,7 @@ def examinar(n):
         _confere_revisao(rel)
     else:
         for t in tabelas:
-            _compara_tabela(rel, t)
+            _compara_tabela(rel, t, n)
     return rel.linhas, rel.pend
 
 
