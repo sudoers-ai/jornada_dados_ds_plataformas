@@ -145,6 +145,7 @@ testar-docs:    ## (manutencao) sentinela da familia + links, comandos make e et
 	@python3 tests/conferir_docs.py
 	@python3 tests/test_aviso_gabarito.py
 	@python3 tests/test_arquivos_do_aluno.py
+	@python3 tests/test_recusa.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
