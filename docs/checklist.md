@@ -16,7 +16,7 @@ Marque cada item só depois de ver a evidência. `make status` mostra onde você
 
 * [ ] Rodei `01_as_camadas` inteiro, sem erro
 * [ ] `make conferir e=1`: **Etapa 1 conferida** (bronze 540/5000/14976, silver 500/4553/13612)
-* [ ] Respondi a **Sua vez**
+* [ ] Preenchi a célula **Sua vez** do notebook
 
 ### 2) O primeiro job em Spark
 
@@ -41,7 +41,7 @@ Marque cada item só depois de ver a evidência. `make status` mostra onde você
 
 ### 6) A pessoa revisa
 
-* [ ] Corrigi CPF e e-mail para **sensível** e registrei quem revisou
+* [ ] Corrigi o que a IA classificou errado e registrei quem revisou
 * [ ] `make conferir e=6`: **Etapa 6 conferida**
 * [ ] `make progresso` mostra **6 de 6**
 

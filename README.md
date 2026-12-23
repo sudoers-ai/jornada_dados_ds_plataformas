@@ -48,11 +48,14 @@ notebook; ao fim de cada uma, `make conferir e=N`.
 | Etapa | O que você constrói | A prova |
 |---|---|---|
 | 1. [As camadas](trilha/01_as_camadas/README.md) | bronze e silver (6 tabelas) | contagens exatas, conteúdo igual à referência |
-| 2. [O primeiro job em Spark](trilha/02_primeiro_job_spark/README.md) | `gold_vendas_categoria` | resultado igual pela API e por SQL |
+| 2. [O primeiro job em Spark](trilha/02_primeiro_job_spark/README.md) | `gold_vendas_categoria` | faturamento e itens por categoria, conteúdo igual à referência |
 | 3. [Preparar em escala](trilha/03_preparar_em_escala/README.md) | `gold_base_cliente` | uma linha por cliente, sem duplicata |
 | 4. [Regras e dicionário](trilha/04_regras_e_dicionario/README.md) | lote aprovado e reprovado | os 12 defeitos plantados são barrados |
 | 5. [A IA descreve e classifica](trilha/05_ia_descreve_classifica/README.md) | `catalogo/dicionario.json` | toda coluna tem descrição e classificação |
 | 6. [A pessoa revisa](trilha/06_a_pessoa_revisa/README.md) | `catalogo/revisao.json` | o que a IA errou é corrigido, e o registro diz por quem |
+
+Em cada etapa o notebook tem uma célula **✋ Sua vez**: é a parte que você escreve, e sem
+ela a etapa não passa.
 
 O seu placar: `make progresso`.
 

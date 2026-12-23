@@ -5,9 +5,7 @@ So para quem MANTEM o repositorio:
 
     make notebooks
 
-Formato da fonte: blocos separados por linhas '=== md' e '=== code'. Uma
-celula de codigo com a unica linha '@construir N' vira a chamada que constroi
-as tabelas da etapa N a partir do gabarito.
+Formato da fonte: blocos separados por linhas '=== md' e '=== code'.
 """
 import glob
 import os
@@ -15,11 +13,6 @@ import os
 import nbformat
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-CONSTRUIR = ("from gabarito import construir\n"
-             "from liga.base import spark, LAGO\n"
-             "construir.construir_etapa(spark(), LAGO, %s)\n"
-             "print('etapa %s construida no lago dados/lakehouse/')")
 
 
 def celulas(texto):
@@ -46,9 +39,6 @@ def main():
                 if tipo == "md":
                     nb.cells.append(nbformat.v4.new_markdown_cell(conteudo))
                     continue
-                if conteudo.startswith("@construir "):
-                    n = conteudo.split(None, 1)[1].strip()
-                    conteudo = CONSTRUIR % (n, n)
                 nb.cells.append(nbformat.v4.new_code_cell(conteudo))
         saida = os.path.join(RAIZ, "notebooks", os.path.basename(fonte)[:-4] + ".ipynb")
         nbformat.write(nb, saida)

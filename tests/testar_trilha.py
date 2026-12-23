@@ -1,18 +1,21 @@
 # -*- coding: utf-8 -*-
 """
-Roda os notebooks da trilha, em ordem, do jeito que o aluno faria, e confere tudo.
+Roda os notebooks da trilha, em ordem. Ferramenta de quem MANTEM o repositorio:
 
-Ferramenta de quem MANTEM o repositorio:
+    make testar-trilha args=--so-reprova    (publico) roda os notebooks como vem:
+                                            nenhuma etapa pode passar
+    make testar-com-solucao SOLUCOES=<pasta>  roda com a «Sua vez» preenchida
+                                            (liga/gabarito.py, sobreposto por
+                                            scripts/trilha_privada.sh)
+    args=--gerar-referencia                 regrava liga/referencia.json (tambem
+                                            precisa da pasta privada sobreposta)
 
-    make testar-trilha                     apaga o lago do aluno e roda tudo
-    make testar-trilha args=--salvar       grava os notebooks executados em saida/
-
-Os notebooks originais NAO sao alterados (o aluno os recebe sem saida).
-Falha se qualquer celula der erro ou se alguma conferencia nao fechar.
+Apaga o lago e o catalogo do aluno antes. Os notebooks originais NAO sao
+alterados. Falha se qualquer celula der erro ou se alguma conferencia nao fechar.
 """
-import glob
 import os
 import shutil
+import subprocess
 import sys
 import time
 
@@ -23,7 +26,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
 from liga.base import R, V, F, C, LAGO, LAGO_REF, CATALOGO, CATALOGO_REF   # noqa: E402
-from liga.conferir import ETAPAS, conferiu                                 # noqa: E402
+from liga.conferir import ETAPAS, NOTEBOOK, conferiu                       # noqa: E402
 
 
 def limpar():
@@ -31,53 +34,63 @@ def limpar():
         shutil.rmtree(p, ignore_errors=True)
 
 
-def rodar(caminho, salvar):
-    nome = os.path.basename(caminho)
-    inicio = time.time()
-    nb = nbformat.read(caminho, as_version=4)
-    ep = ExecutePreprocessor(timeout=900, kernel_name="python3")
-    try:
-        ep.preprocess(nb, {"metadata": {"path": RAIZ}})
-    except Exception as e:                      # noqa: BLE001
-        print("%s❌ %s quebrou:%s\n%s" % (R, nome, F, str(e)[-1800:]))
+def rodar(n):
+    """Roda o notebook como vem (nada preenchido), so na memoria."""
+    nb = nbformat.read(os.path.join(RAIZ, "notebooks", NOTEBOOK[n] + ".ipynb"), as_version=4)
+    if not any(c.cell_type == "code" and c.source.startswith("# ✋ SUA VEZ") for c in nb.cells):
+        print("  %s❌%s etapa %d: sem a celula «Sua vez»" % (R, F, n))
         return False
-    print("  %s✅%s %-32s %s(%.0fs)%s" % (V, F, nome, C, time.time() - inicio, F))
-    if salvar:
-        os.makedirs(os.path.join(RAIZ, "saida"), exist_ok=True)
-        nbformat.write(nb, os.path.join(RAIZ, "saida", nome))
+    try:
+        ExecutePreprocessor(timeout=900, kernel_name="python3").preprocess(nb, {"metadata": {"path": RAIZ}})
+    except Exception as e:                      # noqa: BLE001
+        print("%s❌ %s quebrou:%s\n%s" % (R, NOTEBOOK[n], F, str(e)[-1800:]))
+        return False
     return True
 
 
-def main():
-    salvar = "--salvar" in sys.argv
-    # --so-reprova (prova publica): so confere que cada etapa REPROVA com nada
-    # feito; nao roda os notebooks (nao revela a resposta pronta).
-    if "--so-reprova" in sys.argv:
-        print("Limpando o lago do aluno e a referencia...")
-        limpar()
-        erros = []
-        for e in ETAPAS:
-            if conferiu(e):
-                erros.append("etapa %d passou com NADA feito (devia reprovar)" % e)
-                print("  %s❌%s etapa %d passou sem nada feito" % (R, F, e))
-            else:
-                print("  %s✅%s etapa %d reprova com nada feito" % (V, F, e))
-        print()
-        if erros:
-            print("%s❌ Trilha com problema(s).%s" % (R, F))
-            return 1
-        print("%s✅ Trilha: todas as etapas reprovam com nada feito.%s" % (V, F))
-        return 0
-    print("Limpando o lago do aluno e a referencia...")
-    limpar()
-    for caminho in sorted(glob.glob(os.path.join(RAIZ, "notebooks", "*.ipynb"))):
-        if not rodar(caminho, salvar):
-            return 1
+def so_reprova():
+    erros = 0
+    for n in ETAPAS:
+        if conferiu(n) or not rodar(n) or conferiu(n):
+            erros += 1
+            print("  %s❌%s etapa %d: passou sem a «Sua vez», ou o notebook deu erro" % (R, F, n))
+        else:
+            print("  %s✅%s etapa %d reprova como vem" % (V, F, n))
     print()
-    ok = conferiu("todas")
+    if erros:
+        print("%s❌ Trilha com problema(s).%s" % (R, F))
+        return 1
+    print("%s✅ Trilha: todas as etapas reprovam como vem.%s" % (V, F))
+    return 0
+
+
+def com_solucao():
+    try:
+        from liga import gabarito
+    except ImportError:
+        print("%s❌ sem as respostas nao ha como rodar a trilha completa: use --so-reprova%s" % (R, F))
+        return 1
+    for n in ETAPAS:
+        if conferiu(n):
+            print("%s❌ a etapa %d passa antes de a «Sua vez» ser preenchida%s" % (R, n, F))
+            return 1
+        inicio = time.time()
+        if not gabarito.executar(n):
+            return 1
+        print("  %s✅%s %-32s %s(%.0fs)%s" % (V, F, NOTEBOOK[n], C, time.time() - inicio, F), flush=True)
+    print()
+    ok = conferiu("todas", silencioso=False)
     print(("%s✅ Trilha executada e todas as etapas conferidas.%s" if ok
            else "%s❌ Alguma etapa nao conferiu.%s") % (V if ok else R, F))
     return 0 if ok else 1
+
+
+def main():
+    if "--gerar-referencia" in sys.argv:
+        return subprocess.call([sys.executable, os.path.join(RAIZ, "scripts", "gerar_referencia.py")])
+    print("Limpando o lago do aluno e a referencia...")
+    limpar()
+    return so_reprova() if "--so-reprova" in sys.argv else com_solucao()
 
 
 if __name__ == "__main__":

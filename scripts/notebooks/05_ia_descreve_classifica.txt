@@ -8,23 +8,49 @@ quer dizer. A IA ajuda: para cada coluna de gold_base_cliente, ela gera uma
 **descrição** e uma **classificação** (publico, interno ou sensivel). A saída é
 gravada e determinística — a mesma em qualquer máquina (ver docs/ia.md).
 === code
-from liga import spark, ler, conferir
+from liga import spark, ler, tem, conferir
 import json
+import os
 s = spark()
-ler("gold_base_cliente").printSchema()
+base = ler("gold_base_cliente") if tem("gold_base_cliente") else None
+if base is not None:
+    base.printSchema()
+else:
+    print("Falta a tabela gold_base_cliente: faça a «Sua vez» da etapa 3.")
 === md
-## 5.1 Gerar o dicionário
+## 5.1 O que a IA respondeu
 
-A célula lê a saída da IA e escreve catalogo/dicionario.json: uma entrada por
-coluna, com tipo, descrição e classificação.
+A saída da IA fica em liga/ia_respostas.json: para cada coluna, uma descrição e
+uma classificação.
 === code
-@construir 5
-=== code
-print(open("catalogo/dicionario.json", encoding="utf-8").read())
+ia = json.load(open("liga/ia_respostas.json", encoding="utf-8"))
+for coluna, r in ia["colunas"].items():
+    print("%-16s %-9s %s" % (coluna, r["classificacao"], r["descricao"]))
 === md
-## 5.2 Conferir
+## ✋ Sua vez (cerca de 10 minutos): montar o dicionário
+
+O dicionário junta o que a tabela sabe (o tipo) com o que a IA disse (a descrição e
+a classificação). Para cada coluna da base (`base.dtypes` devolve pares
+`(coluna, tipo)`), guarde em `colunas[coluna]` um dicionário com as chaves
+`tipo`, `descricao` e `classificacao`.
+=== code
+# ✋ SUA VEZ: preencha o dicionário, uma entrada por coluna da tabela.
+colunas = {}
+=== md
+## 5.2 Gravar o dicionário
+=== code
+if colunas:
+    os.makedirs("catalogo", exist_ok=True)
+    dicionario = {"tabela": "gold_base_cliente", "gerado_por": "ia", "colunas": colunas}
+    with open("catalogo/dicionario.json", "w", encoding="utf-8") as fh:
+        json.dump(dicionario, fh, ensure_ascii=False, indent=2)
+    print(open("catalogo/dicionario.json", encoding="utf-8").read())
+else:
+    print("Falta a sua vez: preencha colunas na célula acima e rode de novo.")
+=== md
+## 5.3 Conferir
 
 A conferência checa que **toda** coluna tem descrição e uma classificação válida.
-Se a IA deixou alguma coluna de fora, o ❌ diz qual.
+Se alguma coluna ficou de fora, o ❌ diz qual.
 === code
 conferir(5)

@@ -6,18 +6,20 @@ A prova de cada etapa: compara o que VOCE construiu com uma referencia.
     conferir(3)              (no notebook)
     make conferir            (todas)
 
-A conferencia constroi a referencia a partir dos MESMOS arquivos de origem,
-num lago a parte (dados/lakehouse_ref/), e compara a sua tabela com ela: a
-contagem exata e o conteudo, linha a linha. Como os dados tem semente fixa, a
-referencia e sempre a mesma - em qualquer maquina. A sua tabela nunca e
-alterada: a conferencia so le.
+A conferencia compara a sua tabela com a impressao digital da referencia
+(liga/referencia.json): as colunas, a contagem exata e um resumo (sha256) do
+conteudo, linha a linha. Como os dados tem semente fixa, a referencia e sempre a
+mesma, em qualquer maquina. A sua tabela nunca e alterada: a conferencia so le.
+
+Enquanto a «Sua vez» do notebook esta em branco, a tabela da etapa nao existe e
+a etapa reprova.
 """
+import hashlib
 import json
 import os
 import sys
 
-from liga.base import (A, C, F, N, R, V, CATALOGO, CATALOGO_REF, LAGO, LAGO_REF,
-                       spark, tem, ler, caminho)
+from liga.base import A, C, F, N, R, V, CATALOGO, LAGO, RAIZ, tem, ler
 
 CLASSES = {"publico", "interno", "sensivel"}
 
@@ -34,7 +36,9 @@ ETAPAS = {
 GRAO = {"silver_clientes": ["cliente_id"], "gold_base_cliente": ["cliente_id"],
         "gold_lote_reprovado": ["pedido_id"]}
 
-_REF_ATE = -1
+NOTEBOOK = {1: "01_as_camadas", 2: "02_primeiro_job_spark", 3: "03_preparar_em_escala",
+            4: "04_regras_e_dicionario", 5: "05_ia_descreve_classifica", 6: "06_a_pessoa_revisa"}
+REFERENCIA = os.path.join(RAIZ, "liga", "referencia.json")
 
 
 def _fmt(n):
@@ -55,33 +59,52 @@ class _Rel:
             self.linhas.append("       %s" % d)
 
 
-def _referencia_ate(n):
-    """Constroi (uma vez) a referencia das etapas 1..n num lago a parte."""
-    global _REF_ATE
-    from gabarito import construir
-    if _REF_ATE < n:
-        construir.construir_ate(spark(), LAGO_REF, n)
-        _REF_ATE = n
+def referencia():
+    with open(REFERENCIA, encoding="utf-8") as fh:
+        return json.load(fh)
 
 
-def _compara_tabela(rel, tabela):
+def _canonico(v):
+    """Um valor como texto, igual para 2 e 2.0 e para a data e o texto dela."""
+    if v is None:
+        return "\x00"
+    if isinstance(v, bool):
+        return str(v)
+    if isinstance(v, (int, float)):
+        return ("%.6f" % v).rstrip("0").rstrip(".")
+    return str(v)
+
+
+def impressao(df, colunas):
+    """(linhas, resumo) do conteudo de df nas colunas pedidas, sem depender da ordem."""
+    linhas = sorted("\x1f".join(_canonico(v) for v in r) for r in df.select(*colunas).collect())
+    return len(linhas), hashlib.sha256("\x1e".join(linhas).encode("utf-8")).hexdigest()
+
+
+def resumo(coluna, classe):
+    return hashlib.sha256(("%s=%s" % (coluna, classe)).encode("utf-8")).hexdigest()
+
+
+def _sua_vez(n):
+    return "abra notebooks/%s.ipynb, preencha a célula «Sua vez» e rode o notebook até o fim" % NOTEBOOK[n]
+
+
+def _compara_tabela(rel, tabela, n):
     if not tem(tabela, LAGO):
-        rel.erro("%s ainda nao existe" % tabela,
-                 "ela e construida na etapa que voce esta conferindo (rode o notebook e salve as tabelas)")
+        rel.erro("%s ainda nao existe" % tabela, _sua_vez(n))
         return
-    ref = ler(tabela, LAGO_REF)
+    ref = referencia()["tabelas"][tabela]
     aluno = ler(tabela, LAGO)
-    rc, ac = ref.count(), aluno.count()
-    faltam = [c for c in ref.columns if c not in aluno.columns]
+    rc = ref["linhas"]
+    faltam = [c for c in ref["colunas"] if c not in aluno.columns]
     if faltam:
         rel.erro("%s: faltam colunas: %s" % (tabela, ", ".join(faltam)),
-                 "a referencia tem: %s" % ", ".join(ref.columns))
+                 "a tabela precisa ter: %s" % ", ".join(ref["colunas"]))
         return
+    ac, digest = impressao(aluno, ref["colunas"])
     if ac != rc:
         rel.erro("%s: %s linhas, esperado %s" % (tabela, _fmt(ac), _fmt(rc)),
                  "confira os filtros e as juncoes: uma linha a mais ou a menos muda a conta")
-    a = aluno.select(ref.columns)
-    dif = a.exceptAll(ref).count() + ref.exceptAll(a).count()
     if tabela in GRAO:
         chave = GRAO[tabela]
         distintos = aluno.select(*chave).distinct().count()
@@ -90,12 +113,11 @@ def _compara_tabela(rel, tabela):
                      % (tabela, ", ".join(chave), _fmt(ac), _fmt(distintos)),
                      "uma juncao multiplicou linhas; agregue antes de juntar")
             return
-    if ac == rc and dif == 0:
+    if ac == rc and digest == ref["sha256"]:
         rel.ok("%s: %s linhas, conteudo igual a referencia" % (tabela, _fmt(ac)))
     elif ac == rc:
-        rel.erro("%s: a contagem bate (%s), mas %s linha(s) diferem da referencia"
-                 % (tabela, _fmt(ac), _fmt(dif)),
-                 "os valores de alguma coluna nao batem; reveja a regra de cada uma no roteiro")
+        rel.erro("%s: a contagem bate (%s), mas o conteudo difere da referencia" % (tabela, _fmt(ac)),
+                 "os valores de alguma coluna nao batem; reveja a regra de cada uma no notebook")
 
 
 def _le_json(cat, nome):
@@ -107,14 +129,12 @@ def _le_json(cat, nome):
 
 
 def _confere_dicionario(rel):
-    ref = _le_json(CATALOGO_REF, "dicionario.json")
     dic = _le_json(CATALOGO, "dicionario.json")
     if dic is None:
-        rel.erro("catalogo/dicionario.json ainda nao existe",
-                 "ele e gerado na etapa 5 (a IA descreve e classifica cada coluna)")
+        rel.erro("catalogo/dicionario.json ainda nao existe", _sua_vez(5))
         return
     colunas = (dic or {}).get("colunas", {})
-    esperadas = list(ref["colunas"])
+    esperadas = referencia()["colunas_dicionario"]
     faltam = [c for c in esperadas if c not in colunas]
     if faltam:
         rel.erro("faltam colunas no dicionario: %s" % ", ".join(faltam),
@@ -133,24 +153,28 @@ def _confere_dicionario(rel):
 def _confere_revisao(rel):
     dic = _le_json(CATALOGO, "dicionario.json")
     rev = _le_json(CATALOGO, "revisao.json")
-    from gabarito.construir import CORRECOES
     if dic is None:
         rel.erro("catalogo/dicionario.json nao existe (faca a etapa 5 antes)")
         return
-    colunas = dic.get("colunas", {})
-    erradas = [c for c, esperado in CORRECOES.items()
-               if colunas.get(c, {}).get("classificacao") != esperado]
-    if erradas:
-        rel.erro("ainda classificada errado: %s (o certo e 'sensivel')" % ", ".join(erradas),
-                 "a IA marcou dado pessoal como publico; a revisao corrige para sensivel")
-    else:
-        rel.ok("as colunas que a IA errou (%s) estao como 'sensivel'" % ", ".join(CORRECOES))
+    obrigatorias = set(referencia()["revisao"])
+    achadas = {}
+    for col, entrada in dic.get("colunas", {}).items():
+        marca = resumo(col, entrada.get("classificacao"))
+        if marca in obrigatorias:
+            achadas[col] = marca
+    faltam = len(obrigatorias) - len(set(achadas.values()))
+    if faltam:
+        rel.erro("ainda ha %d coluna(s) com a classificacao errada" % faltam,
+                 "compare cada classificacao com o que a coluna guarda: dado pessoal nao e publico",
+                 _sua_vez(6))
+        return
+    rel.ok("as colunas que a IA errou (%s) foram corrigidas" % ", ".join(sorted(achadas)))
     if rev is None:
         rel.erro("catalogo/revisao.json nao existe",
-                 "a revisao precisa registrar POR QUEM cada correcao foi feita")
+                 "a revisao precisa registrar POR QUEM cada correcao foi feita", _sua_vez(6))
         return
     por = {r.get("coluna"): (r.get("revisado_por") or "").strip().lower() for r in rev.get("revisoes", [])}
-    sem_autor = [c for c in CORRECOES if por.get(c) in (None, "", "ia")]
+    sem_autor = [c for c in sorted(achadas) if por.get(c) in (None, "", "ia")]
     if sem_autor:
         rel.erro("a revisao nao diz quem corrigiu: %s" % ", ".join(sem_autor),
                  "cada correcao tem um 'revisado_por' (uma pessoa, nao a IA)")
@@ -161,7 +185,6 @@ def _confere_revisao(rel):
 def examinar(n):
     """Confere a etapa n e devolve (linhas do relatorio, pendencias)."""
     rel = _Rel()
-    _referencia_ate(n)
     nome, tabelas = ETAPAS[n]
     if n == 5:
         _confere_dicionario(rel)
@@ -169,7 +192,7 @@ def examinar(n):
         _confere_revisao(rel)
     else:
         for t in tabelas:
-            _compara_tabela(rel, t)
+            _compara_tabela(rel, t, n)
     return rel.linhas, rel.pend
 
 

@@ -13,7 +13,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # arquivo -> objeto git da versao que os alunos ja tem
 ARQUIVOS = {
-    "notebooks/01_as_camadas.ipynb": "3e57161754374db28414a25abc494502e874cbcb",
+    "notebooks/01_as_camadas.ipynb": "b8aaa43c6bc73b2ed5e2dc05e21fb27db10866e3",
 }
 
 

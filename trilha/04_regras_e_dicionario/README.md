@@ -27,7 +27,7 @@ Chegou o lote do dia: 200 pedidos bons e **12 com defeito plantado**. As **regra
 
 1. Abra **`04_regras_e_dicionario.ipynb`** no JupyterLab (http://localhost:9388), na pasta `notebooks`.
 2. Rode as células em ordem (`Shift + Enter`), **lendo o texto entre elas** — é ali que está a aula.
-3. A célula de **construir** salva as tabelas no seu lago (`dados/lakehouse/`). A última célula roda a conferência.
+3. Preencha a célula **✋ Sua vez**. A célula seguinte grava o resultado no seu lago e a última roda a conferência.
 
 ## ✅ A prova
 
@@ -46,17 +46,21 @@ Conferindo a etapa 4 - Regras e dicionário
 ✅ Etapa 4 conferida.
 ```
 
-A conferência compara a sua tabela com uma **referência** construída a partir dos mesmos arquivos de origem: a contagem exata e o conteúdo, linha a linha. Como os dados têm semente fixa, a referência é a mesma em qualquer máquina.
+A conferência compara a sua tabela com a **referência** da etapa: a contagem exata e o conteúdo, linha a linha. Como os dados têm semente fixa, a referência é a mesma em qualquer máquina.
 
 ## 🧪 Experimente errar (recomendado)
 
-Comente a regra do `valor <= 0` e rode: dois pedidos ruins passam, o `gold_lote_aprovado` vai a 202 e a conferência aponta a diferença.
+Na sua célula, tire a regra do valor não positivo e rode: dois pedidos ruins passam, o `gold_lote_aprovado` vai a 202 e a conferência aponta a diferença.
 
 Desfaça (`Ctrl + Z` na célula), rode de novo e confira até voltar o ✅. A conferência não mexe no seu trabalho: pode repetir à vontade.
 
 ## ✍️ Sua vez
 
-Olhe a célula 4.1 e **liste, no papel, os 12 defeitos** antes de rodar a validação. Depois compare com a coluna `motivo` do `gold_lote_reprovado`: acertou todos?
+Na seção **✋ Sua vez**, escreva a coluna `motivo`: as regras de qualidade, na tabela do notebook, que separam o pedido bom do defeituoso. São cerca de 15 minutos.
+
+Para pensar: olhe a célula 4.1 e **liste, no papel, os 12 defeitos** antes de rodar. Depois compare com a coluna `motivo` do `gold_lote_reprovado`.
+
+O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só passa com ela preenchida.
 
 ## 🆘 Se deu errado
 
@@ -64,6 +68,7 @@ Olhe a célula 4.1 e **liste, no papel, os 12 defeitos** antes de rodar a valida
 |---|---|
 | `... linhas, esperado ...` | Erro de contagem: reveja os filtros e as junções |
 | `a chave ... se repete` | Uma junção multiplicou linhas; agregue antes de juntar |
+| `ainda nao existe` | A célula «Sua vez» ficou em branco: preencha e rode o notebook até o fim |
 | Quero refazer do zero | `make refazer e=4` apaga as tabelas desta etapa |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=4` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
@@ -74,7 +79,7 @@ Mais casos no [FAQ](../../docs/faq.md).
 
 * [ ] Rodei o notebook inteiro, sem erro
 * [ ] `make conferir e=4` termina com **✅ Etapa 4 conferida**
-* [ ] Respondi a **Sua vez**
+* [ ] Preenchi a célula **Sua vez**
 
 
 ---

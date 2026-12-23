@@ -4,47 +4,60 @@
 > **Trilha:** 1 · **2** · 3 · 4 · 5 · 6 — roteiro em trilha/02_primeiro_job_spark/README.md
 
 Aqui você faz a primeira transformação de verdade: o **faturamento por categoria**,
-só dos pedidos concluídos. A prova é mostrar que o resultado pela **API de
-DataFrame** é igual ao resultado por **Spark SQL** — duas formas de escrever o
-mesmo job.
+só dos pedidos concluídos. Antes, a aula mostra que a **API de DataFrame** e o
+**Spark SQL** são duas formas de escrever o mesmo job.
 === code
-from liga import spark, ler, conferir
+from liga import spark, ler, gravar, conferir
 from pyspark.sql import functions as f
 s = spark()
 === md
 ## 2.1 A mesma conta, de dois jeitos
 
-A tabela silver_itens já tem o valor de cada item. Juntamos com os pedidos
-concluídos e somamos por categoria. Primeiro pela API de DataFrame:
+A tabela silver_itens já tem o valor de cada item. No exemplo, juntamos com os
+pedidos concluídos e somamos por **canal** de venda. Primeiro pela API de DataFrame:
 === code
 itens = ler("silver_itens")
 pedidos = ler("silver_pedidos").filter(f.col("status") == "concluido")
-por_api = (itens.join(pedidos.select("pedido_id"), "pedido_id")
-           .groupBy("categoria")
+por_api = (itens.join(pedidos.select("pedido_id", "canal"), "pedido_id")
+           .groupBy("canal")
            .agg(f.round(f.sum("valor"), 2).alias("faturamento"))
-           .orderBy("categoria"))
+           .orderBy("canal"))
 por_api.show()
 === md
 ## 2.2 Agora por Spark SQL
 
 Spark SQL lê o mesmo DataFrame como se fosse uma tabela. O resultado tem que ser
-idêntico — é a mesma avaliação preguiçosa (lazy) por trás.
+idêntico: é a mesma avaliação preguiçosa (lazy) por trás.
 === code
 itens.createOrReplaceTempView("itens")
 pedidos.createOrReplaceTempView("pedidos")
 por_sql = s.sql('''
-    SELECT categoria, round(sum(valor), 2) AS faturamento
+    SELECT canal, round(sum(valor), 2) AS faturamento
     FROM itens JOIN pedidos USING (pedido_id)
-    GROUP BY categoria ORDER BY categoria
+    GROUP BY canal ORDER BY canal
 ''')
 print("a API e o SQL deram o mesmo resultado:",
       por_api.collect() == por_sql.collect())
 === md
-## 2.3 Construir e conferir
+## ✋ Sua vez (cerca de 10 minutos): faturamento por categoria
 
-A tabela gold_vendas_categoria guarda, além do faturamento, a contagem de itens
-por categoria. Construa e confira:
+Monte o DataFrame `gold`, só com os pedidos **concluídos**, uma linha por categoria:
+
+- `categoria`;
+- `qtd_itens`: quantas linhas de item a categoria teve;
+- `faturamento`: a soma de `valor`, com 2 casas.
+
+Escolha a API de DataFrame ou o Spark SQL.
 === code
-@construir 2
+# ✋ SUA VEZ: troque o None pelo DataFrame da categoria.
+gold = None
+=== md
+## 2.3 Gravar e conferir
+=== code
+if gold is not None:
+    gravar(gold, "gold_vendas_categoria")
+    ler("gold_vendas_categoria").orderBy("categoria").show()
+else:
+    print("Falta a sua vez: monte o DataFrame gold na célula acima e rode de novo.")
 === code
 conferir(2)

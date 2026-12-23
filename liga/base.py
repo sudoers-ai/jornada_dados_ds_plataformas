@@ -3,8 +3,8 @@
 Base da disciplina: onde ficam os dados, as cores do terminal e a sessao Spark.
 
 O "lago" (lakehouse) do aluno fica em dados/lakehouse/: uma pasta Parquet por
-tabela. A conferencia constroi a referencia num lago a parte (dados/lakehouse_ref/)
-e compara. Os dois saem dos MESMOS arquivos de origem, com semente fixa, entao a
+tabela. A conferencia compara cada tabela com a impressao digital guardada em
+liga/referencia.json. Os arquivos de origem saem com semente fixa, entao a
 conferencia por numeros exatos vale em qualquer maquina.
 """
 import os

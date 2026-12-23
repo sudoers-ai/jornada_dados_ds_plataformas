@@ -134,7 +134,7 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 notebooks:      ## (manutencao) gera os notebooks a partir de scripts/notebooks/*.txt
 	@$(PY) scripts/gerar_notebooks.py
 
-testar-trilha:  ## (manutencao) roda os notebooks, em ordem, e confere tudo
+testar-trilha:  ## (manutencao) args=--so-reprova roda os notebooks como vem; com a pasta privada, confere tudo
 	@$(NO_JUPYTER) python tests/testar_trilha.py $(args)
 
 conferir-docs:  ## (manutencao) confere links, comandos make e etapas da documentacao
