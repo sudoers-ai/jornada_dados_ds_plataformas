@@ -64,7 +64,7 @@ O notebook roda inteiro mesmo sem a célula **✋ Sua vez**, mas a etapa só pas
 |---|---|
 | `... linhas, esperado ...` | Erro de contagem: reveja os filtros e as junções |
 | `a chave ... se repete` | Uma junção multiplicou linhas; agregue antes de juntar |
-| `ainda nao existe` | A célula «Sua vez» ficou em branco: preencha e rode o notebook até o fim |
+| `classificacao errada` ou `revisao.json nao existe` | Preencha a célula «Sua vez» e rode o notebook até o fim |
 | Quero refazer do zero | `make refazer e=6` apaga as tabelas desta etapa |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=6` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
